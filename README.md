@@ -1,6 +1,6 @@
-# SADC Christmas Championship: Affiliate Leaderboard
+# Weltrade Festive Showdown: SADC IB Affiliate Leaderboard
 
-Static leaderboard for the Weltrade Africa affiliate performance competition. No build step, no backend. Hosted on GitHub Pages.
+Static leaderboard for the Weltrade Festive Showdown, the affiliate competition for SADC Weltrade IBs. No build step, no backend. Hosted on GitHub Pages.
 
 ## What it shows
 
@@ -15,7 +15,7 @@ Each affiliate gets a score out of 100 from four KPIs, each measured against the
 
 KPI points = (your result / best result among all affiliates) x weight. The top 3 scores closest to 100 are selected. Ties go to more FTDs, then higher net deposit.
 
-The page also shows a launch countdown to the competition start (15 November 2026) and a "Standings open soon" message until then.
+The page also shows a launch countdown to the competition start (26 November 2026, closing 31 December 2026) and a "Standings open soon" message until then.
 
 ## Files (all in the root, not in a folder)
 

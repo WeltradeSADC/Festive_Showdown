@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weltrade SADC Christmas Competition</title>
+<title>Weltrade Festive Showdown · SADC IB Affiliate Competition</title>
 <style>
 :root{
   --bg:#06130d; --card:#0b1d14; --card2:#10271b; --line:#1d4030; --text:#f2f5fa; --muted:#93aa9d; --soft:#b9cfc2;
@@ -187,11 +187,11 @@ tr.detail td{background:#08170f;padding:18px 16px}
 <div class="wrap">
   <div class="hero">
     <div>
-      <div class="kicker">Africa · SADC Christmas Competition</div>
+      <div class="kicker">Weltrade Festive Showdown · SADC IB Affiliate Competition</div>
       <h1>Your clients.<br>Your performance.<br><em>Your rewards.</em></h1>
-      <p class="xmas">This Christmas, we’re rewarding the affiliates who make a difference.</p>
-      <p class="lead">Open to all Weltrade affiliates across the SADC region. Every eligible client counts towards the performance of the affiliate who referred them. Four key performance indicators combine into one transparent score out of 100, with performance tracked daily.</p>
-      <div class="tagline">One competition. One leaderboard. A Christmas worth winning.</div>
+      <p class="xmas">This festive season, we’re rewarding the IB affiliates who make a difference.</p>
+      <p class="lead">Open to all Weltrade IB affiliates across the SADC region. Every eligible client counts towards the performance of the affiliate who referred them. Four key performance indicators combine into one transparent score out of 100, with performance tracked daily.</p>
+      <div class="tagline">One showdown. One leaderboard. A festive season worth winning.</div>
       <div class="flags" id="flags"></div>
       <div class="crumbs"><b>Affiliate</b><span class="ar">←</span><b>Clients</b><span>/ Client performance rolls up to the affiliate</span></div>
     </div>
@@ -231,7 +231,7 @@ tr.detail td{background:#08170f;padding:18px 16px}
   <div class="tcard" id="tbl"></div>
   <div class="hint" id="hint"></div>
 
-  <div class="foot">WELTRADE AFRICA · AFFILIATE PERFORMANCE COMPETITION · STANDINGS REFRESH DAILY</div>
+  <div class="foot">WELTRADE FESTIVE SHOWDOWN · SADC IB AFFILIATE COMPETITION · STANDINGS REFRESH DAILY</div>
 </div>
 
 <!-- partners-data.js is produced by the admin page. It holds percentages only, never targets. -->
@@ -249,8 +249,8 @@ const KPI0=[ // display order: net, ftd, active, spread
 ];
 const KPIS=KPI0.map(k=>Object.assign({},k,{weight:(D.weights&&typeof D.weights[k.key]==='number')?D.weights[k.key]:k.weight}));
 const TOPN=D.topN||3;
-const START=new Date(D.startDate||D.launchDate||'2026-11-15T00:00:00+02:00');
-const END=new Date(D.endDate||'2026-12-15T23:59:59+02:00');
+const START=new Date(D.startDate||D.launchDate||'2026-11-26T00:00:00+02:00');
+const END=new Date(D.endDate||'2026-12-31T23:59:59+02:00');
 const TZ='Africa/Maputo'; // Central Africa Time (CAT, UTC+2)
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
