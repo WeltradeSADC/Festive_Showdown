@@ -1,1473 +1,415 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SADC Partner Challenge · Weltrade Africa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weltrade Festive Showdown · SADC IB Affiliate Competition</title>
 <style>
 :root{
-  --bg:#0E1640; --panel:#16205A; --line:#28337A; --ink:#F2F4FF; --muted:#A5AEDB;
-  --brand:#3A55F7; --nd:#2EC4B6; --ftd:#7B93FF; --ac:#F5C451; --spr:#FF7A8A; --track:#202B6B;
-  --win:#F5C451; color-scheme:dark;
-}
-@media (prefers-color-scheme:light){
-  :root{ --bg:#F3F5FF; --panel:#FFFFFF; --line:#DCE1FA; --ink:#141C4D; --muted:#5A6394;
-    --brand:#3A55F7; --nd:#139C90; --ftd:#3A55F7; --ac:#D49B10; --spr:#E04E62; --track:#E6E9FA; --win:#B98500; color-scheme:light; }
+  --bg:#06130d; --card:#0b1d14; --card2:#10271b; --line:#1d4030; --text:#f2f5fa; --muted:#93aa9d; --soft:#b9cfc2;
+  --accent:#e63946; --gold:#f4c95d; --blue:#7fb0f0; --green:#46c58b; --yellow:#e9cf9c; --red:#ff7b88;
+  --c-net:#c4b3e6; --c-ftd:#a9dcc2; --c-active:#9fc6ea; --c-spread:#ecd3a6;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;
-  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-h1,h2,.num{font-family:Unbounded,"Arial Black",system-ui,sans-serif}
-a{color:inherit}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh}
+.top{display:flex;align-items:center;gap:14px;padding:12px 28px;border-bottom:1px solid var(--line);background:#040e09}
+.logo{font-weight:800;letter-spacing:-.5px;font-size:18px}.logo span{color:var(--accent)}
+.top small{color:var(--gold);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-family:var(--mono)}
+.wrap{max-width:1240px;margin:0 auto;padding:36px 28px 64px}
 
-header{padding:44px 0 28px;border-bottom:1px solid var(--line)}
-.top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
-.brand{color:var(--muted);font-weight:600;margin:0 0 10px}
-h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.02;margin:0;font-weight:700;letter-spacing:-.02em;max-width:12ch}
-.clock{text-align:right}
-.clock p{margin:0;color:var(--muted);font-weight:600}
-.units{display:flex;gap:10px;margin:8px 0 6px;justify-content:flex-end}
-.unit{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:64px;text-align:center}
-.unit b{display:block;font-family:Unbounded,system-ui,sans-serif;font-size:1.6rem;line-height:1.1}
-.unit span{font-size:.75rem;color:var(--muted)}
-.live{display:inline-flex;align-items:center;gap:8px;font-weight:700}
-.live i{width:9px;height:9px;border-radius:50%;background:var(--nd);box-shadow:0 0 0 0 var(--nd);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+/* hero */
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{margin:10px 0 0;font-size:clamp(40px,7.4vw,78px);line-height:1;letter-spacing:-.045em;font-weight:800}
+h1 em{font-style:normal;color:var(--accent)}
+.xmas{font-size:21px;font-weight:700;line-height:1.4;max-width:660px;margin:24px 0 0;letter-spacing:-.01em}
+.lead{color:#a9c0b2;font-size:16.5px;line-height:1.7;max-width:680px;margin:12px 0 0}
+.tagline{margin-top:20px;font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;line-height:1.8}
+.flags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.flag{display:block;width:34px;height:23px;border-radius:5px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.flag svg{display:block;width:100%;height:100%}
+svg.fl{width:21px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:7px;border:1px solid rgba(255,255,255,.18)}
+.crumbs{margin-top:20px;font-size:15px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.crumbs b{color:var(--blue);font-weight:700}
+.crumbs .ar{color:var(--muted)}
 
-section{padding:36px 0}
-h2{font-size:1.3rem;margin:0 0 6px;font-weight:500}
-.sub{color:var(--muted);margin:0 0 22px;max-width:62ch}
+/* banner */
+.banner{margin-top:34px;background:var(--card);border-left:4px solid var(--accent);border-radius:3px;padding:15px 20px;font-family:var(--mono);font-size:13.5px;line-height:1.7;color:#b9cfc2;letter-spacing:.01em}
 
-/* podium */
-.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.pod{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;overflow:hidden}
-.pod.p1{border-color:var(--win)}
-.pod .pos{font-family:Unbounded,system-ui,sans-serif;font-size:2.6rem;line-height:1;color:var(--muted)}
-.pod.p1 .pos{color:var(--win)}
-.pod .ib{font-weight:700;font-size:1.1rem;margin:10px 0 2px}
-.pod .sc{font-family:Unbounded,system-ui,sans-serif;font-size:1.5rem}
-.pod .sc small{font-family:Manrope,sans-serif;font-size:.85rem;color:var(--muted)}
+/* countdown */
+.cdcard{margin-top:30px;border:1px solid var(--line);border-radius:26px;padding:28px 30px 30px;background:linear-gradient(160deg,#12301f,#0b1d14)}
+.cdrow{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cdl .lab{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.cdl h2{margin:12px 0 0;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.03em}
+.cdl p{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
+.boxes{display:flex;gap:12px}
+.box{width:98px;height:104px;background:#05110b;border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.box .n{font-size:40px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.box .u{margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold)}
+.box.s .n{color:var(--accent)}
+.track{margin-top:28px;height:7px;background:#1b3a2b;border-radius:7px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:7px;transition:width .6s}
+.cdcard.live{border-color:rgba(116,214,164,.5)}
+.cdcard.live .lab{color:var(--green)}
 
-/* rules */
-.rules{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;border-top:4px solid var(--c)}
-.kpi b{font-family:Unbounded,system-ui,sans-serif;font-size:1.6rem;display:block;line-height:1.1}
-.kpi span{color:var(--muted);font-weight:600}
-.formula{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-.formula p{margin:0 0 10px}
-.formula .eq{font-weight:700}
-.formula .hl{color:var(--win)}
-.formula ul{margin:12px 0 0;padding-left:18px;color:var(--muted)}
+/* two cards */
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px}
+.card h3{margin:0;font-size:24px;letter-spacing:-.03em}
+.card .sub{margin:10px 0 0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.kl{margin-top:26px;display:flex;flex-direction:column;gap:22px}
+.ki{display:flex;align-items:center;gap:14px}
+.sq{width:13px;height:13px;border-radius:3px;background:var(--kc);flex:0 0 auto;align-self:flex-start;margin-top:7px}
+.ki .t{flex:1}
+.ki .t b{display:block;font-size:18px;letter-spacing:-.01em}
+.ki .t span{display:block;color:var(--muted);font-size:14.5px;margin-top:3px}
+.ki .w{font-size:28px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sbar{display:flex;height:13px;border-radius:7px;overflow:hidden;margin-top:26px}
+.sbar i{display:block;height:100%}
+.code{margin-top:18px;background:#05110b;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-family:var(--mono);font-size:14px;line-height:1.75;color:#e6ecf5}
+.code .hl{color:var(--gold)}
+.cl{margin:24px 0 0;padding:0 0 0 24px;color:#c3d6ca;font-size:15.5px;line-height:1.65}
+.cl li{margin:0 0 11px;padding-left:4px}
+.cl li b{color:var(--text)}
 
-/* board */
-.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.tools input{flex:1;min-width:200px;font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
-.board{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:56px 52px 110px 1fr 74px;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
-.row.cut{border-bottom:2px dashed var(--win)}
-.rk{font-family:Unbounded,system-ui,sans-serif;font-size:1.05rem}
-.row.top .rk{color:var(--win)}
-.mv{font-size:.82rem;font-weight:700;color:var(--muted)}
-.mv.up{color:var(--nd)} .mv.dn{color:var(--spr)}
-.ibc{font-weight:700}
-.bar{display:flex;height:14px;background:var(--track);border-radius:7px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--c)}
-.bd{display:flex;gap:10px;font-size:.78rem;color:var(--muted);margin-top:4px;flex-wrap:wrap}
-.score{font-family:Unbounded,system-ui,sans-serif;text-align:right;font-size:1.1rem}
-.empty{padding:28px 4px;color:var(--muted)}
-.more{margin:18px auto 0;display:block;font:inherit;font-weight:700;padding:12px 18px;border-radius:10px;border:1px solid var(--brand);background:transparent;color:var(--ink);cursor:pointer}
-.more:hover{background:var(--brand);color:#fff}
-button:focus-visible,input:focus-visible{outline:3px solid var(--win);outline-offset:2px}
-footer{padding:28px 0 44px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+/* standings */
+.sthead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:44px}
+.sthead h2{margin:0;font-size:30px;letter-spacing:-.04em}
+.ctrls{display:flex;gap:12px;flex-wrap:wrap}
+.ctrls input,.ctrls select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:15px;font-family:inherit;min-width:0}
+.ctrls input{width:230px}
+.ctrls input::placeholder{color:#6f8b7b}
+.tcard{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);text-align:left;padding:20px 16px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+th i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:8px;background:var(--kc)}
+td{padding:15px 16px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+tr:last-child>td{border-bottom:none}
+tr.row{cursor:pointer}
+tr.row:hover td{background:rgba(255,255,255,.02)}
+td.r{font-family:var(--mono);color:var(--gold);font-weight:800;font-size:15px}
+.id{font-weight:700;font-size:15px}
+.sm{font-size:11.5px;color:var(--muted);margin-top:3px}
+.pv{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mini{height:5px;background:#1b3a2b;border-radius:3px;margin-top:8px;overflow:hidden;width:92px}
+.mini i{display:block;height:100%;background:var(--kc);border-radius:3px}
+.score{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.score small{font-size:11px;color:var(--muted);font-weight:600;margin-left:4px;letter-spacing:0}
+.scorebar{height:5px;background:#1b3a2b;border-radius:4px;margin-top:8px;overflow:hidden;width:108px}
+.scorebar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#9af0c0)}
+tr.sel td{background:rgba(116,214,164,.045)}
+tr.cut td{border-bottom:2px dashed var(--accent)}
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);border:1px solid rgba(116,214,164,.4);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.up{color:var(--green)}.dn{color:var(--red)}
+.empty{padding:62px 20px 70px;text-align:center}
+.empty h4{margin:0;font-size:24px;letter-spacing:-.03em}
+.empty p{margin:14px auto 0;color:var(--muted);font-size:16px;line-height:1.65;max-width:560px}
+.hint{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
 
-@media (max-width:760px){
-  .clock{text-align:left}.units{justify-content:flex-start}
-  .podium{grid-template-columns:1fr}
-  .rules{grid-template-columns:1fr}
-  .row{grid-template-columns:44px 1fr 64px;grid-template-areas:"rk ib sc" "mv bar bar";row-gap:6px}
-  .rk{grid-area:rk}.mv{grid-area:mv}.ibc{grid-area:ib}.barw{grid-area:bar}.score{grid-area:sc}
+/* breakdown */
+tr.detail td{background:#08170f;padding:18px 16px}
+.bd{display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;gap:12px}
+.bk{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--kc);border-radius:14px;padding:14px}
+.bk .n{font-size:12px;color:var(--gold)}
+.bk .p{font-size:26px;font-weight:800;margin-top:4px;letter-spacing:-.03em;color:var(--kc)}
+.bk .bar{height:6px;background:#1b3a2b;border-radius:4px;margin:10px 0;overflow:hidden}
+.bk .bar i{display:block;height:100%;background:var(--kc)}
+.bk .calc{font-size:12px;color:var(--muted);line-height:1.6;font-family:var(--mono)}
+.bk .calc b{color:var(--text)}
+.bt{background:linear-gradient(160deg,#123324,#0b1d14);border:1px solid rgba(116,214,164,.35);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:center}
+.bt .n{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:700}
+.bt .p{font-size:36px;font-weight:800;color:var(--green);letter-spacing:-.04em;margin-top:4px}
+.bt .p small{font-size:13px;color:var(--muted);font-weight:600}
+.bt .calc{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.55;font-family:var(--mono)}
+
+.foot{margin-top:46px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#6f8b7b;text-align:center}
+
+/* score card (landscape) */
+.how{margin-top:30px}
+.kgrid{margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kt{background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--kc);border-radius:16px;padding:18px 18px 16px}
+.kt .w{font-size:38px;font-weight:800;letter-spacing:-.04em;color:var(--kc);line-height:1;font-variant-numeric:tabular-nums}
+.kt b{display:block;font-size:17px;margin-top:12px;letter-spacing:-.01em}
+.kt .d{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
+.fx{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:#05110b}
+.fx summary{cursor:pointer;list-style:none;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.fx summary::-webkit-details-marker{display:none}
+.fx summary::after{content:'+';color:var(--gold);font-size:24px;line-height:1;font-weight:400}
+.fx[open] summary::after{content:'\2212'}
+.fx summary:hover{color:var(--gold)}
+.fx .code{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
+
+/* conditions button + popup */
+.condbtn{width:100%;margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:18px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 28px;color:var(--text);font-family:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.condbtn:hover,.condbtn:focus-visible{border-color:var(--accent);background:var(--card2);outline:none}
+.condbtn .ct{display:block;font-size:21px;font-weight:700;letter-spacing:-.02em}
+.condbtn .cs{display:block;margin-top:5px;color:var(--muted);font-size:14.5px;font-weight:400;line-height:1.5}
+.condbtn .go{flex:0 0 auto;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(244,201,93,.5);border-radius:999px;padding:10px 18px;white-space:nowrap}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(2,10,6,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.mbox{width:100%;max-width:700px;max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 30px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mhead h3{margin:0;font-size:24px;letter-spacing:-.03em}
+.mx{flex:0 0 auto;background:var(--card2);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
+.mx:hover{border-color:var(--accent)}
+.mbox .sub{margin:10px 0 0;color:var(--muted);font-size:15.5px;line-height:1.55}
+
+@media(max-width:960px){
+  .kgrid{grid-template-columns:repeat(2,1fr)}
+  .condbtn{padding:18px 20px;border-radius:18px}
+  .mbox{padding:22px 20px;border-radius:20px}
+  .box{width:72px;height:84px;border-radius:14px}.box .n{font-size:28px}.box .u{font-size:9px;margin-top:8px}
+  .bd{grid-template-columns:repeat(2,1fr)}.bt{grid-column:1/-1}
+  .wrap{padding:26px 16px 50px}
+  .card,.cdcard{padding:22px 20px;border-radius:20px}
+  .ctrls{width:100%}.ctrls input{flex:1;width:auto}
+  table.stack thead{display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack tr.row{padding:14px 16px;border-bottom:1px solid var(--line)}
+  table.stack tr.cut{border-bottom:2px dashed var(--accent)}
+  table.stack tr.row td{border:none;padding:6px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none!important}
+  table.stack tr.row td::before{content:attr(data-l);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);flex:0 0 auto}
+  table.stack td .cv{text-align:right}
+  .mini,.scorebar{margin-left:auto}
 }
+@media(max-width:520px){.kt .w{font-size:30px}.condbtn{flex-direction:column;align-items:flex-start}.bd{grid-template-columns:1fr}.boxes{gap:8px;width:100%;justify-content:space-between}.box{flex:1;width:auto}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap top">
+
+<div class="top">
+  <div class="logo">weltrade<span>.</span></div>
+  <small>Partner Network</small>
+</div>
+
+<div class="wrap">
+  <div class="hero">
     <div>
-      <p class="brand">Weltrade Africa · SADC</p>
-      <h1>SADC Partner Challenge</h1>
+      <div class="kicker">Weltrade Festive Showdown · SADC IB Affiliate Competition</div>
+      <h1>Your clients.<br>Your performance.<br><em>Your rewards.</em></h1>
+      <p class="xmas">This festive season, we’re rewarding the IB affiliates who make a difference.</p>
+      <p class="lead">Open to all Weltrade IB affiliates across the SADC region. Every eligible client counts towards the performance of the affiliate who referred them. Four key performance indicators combine into one transparent score out of 100, with performance tracked daily.</p>
+      <div class="tagline">One showdown. One leaderboard. A festive season worth winning.</div>
+      <div class="flags" id="flags"></div>
+      <div class="crumbs"><b>Affiliate</b><span class="ar">←</span><b>Clients</b><span>/ Client performance rolls up to the affiliate</span></div>
     </div>
-    <div class="clock" id="clock" aria-live="polite"></div>
   </div>
-</header>
 
-<main class="wrap">
-  <section aria-labelledby="podium-h">
-    <h2 id="podium-h">Current top 3</h2>
-    <p class="sub" id="updated"></p>
-    <div class="podium" id="podium"></div>
-  </section>
+  <div class="banner" id="banner"></div>
+  <section class="cdcard" id="cd"></section>
 
-  <section aria-labelledby="rules-h">
-    <h2 id="rules-h">How your score is calculated</h2>
-    <p class="sub">Four KPIs, 100 points in total. On each KPI you are measured against the best affiliate in the challenge.</p>
-    <div class="rules">
-      <div class="kpis">
-        <div class="kpi" style="--c:var(--nd)"><b>15</b><span>Net deposit</span></div>
-        <div class="kpi" style="--c:var(--ftd)"><b>25</b><span>FTDs</span></div>
-        <div class="kpi" style="--c:var(--ac)"><b>35</b><span>Active clients</span></div>
-        <div class="kpi" style="--c:var(--spr)"><b>25</b><span>Spread pay</span></div>
-      </div>
-      <div class="formula">
-        <p class="eq">KPI points = <span class="hl">(your result ÷ best result among all affiliates)</span> × KPI weight</p>
-        <p class="eq">Score = Net deposit + FTD + Active client + Spread pay points</p>
-        <p>Example: 30 FTDs when the leader has 40 FTDs → 30 ÷ 40 × 25 = <span class="hl">18.75 points</span>.</p>
-        <ul>
-          <li>The leader on a KPI gets its full weight. Leading all four gives 100.</li>
-          <li>Negative results count as 0.</li>
-          <li>The 3 highest scores at the end of the challenge are selected.</li>
-          <li>Only points are shown here, never your actual volumes.</li>
-        </ul>
-      </div>
+  <section class="card how" id="how"></section>
+
+  <button type="button" class="condbtn" id="condBtn" aria-haspopup="dialog" aria-controls="modal">
+    <span><span class="ct">Competition conditions</span><span class="cs">Open to all Weltrade affiliates and applied the same way to everyone. Tap to read the rules.</span></span>
+    <span class="go">Read the rules</span>
+  </button>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="mbox">
+      <div class="mhead"><h3 id="mTitle">Competition conditions</h3><button type="button" class="mx" id="mClose" aria-label="Close">&times;</button></div>
+      <p class="sub">Open to all Weltrade affiliates and applied the same way to everyone.</p>
+      <div id="mBody"></div>
     </div>
-  </section>
+  </div>
 
-  <section aria-labelledby="board-h">
-    <h2 id="board-h">Leaderboard</h2>
-    <p class="sub">Find yourself by IB code. Each bar shows how your points split across the four KPIs.</p>
-    <div class="tools">
-      <label for="q" style="position:absolute;left:-9999px">Search by IB code</label>
-      <input id="q" type="search" inputmode="numeric" placeholder="Search your IB code" autocomplete="off">
-      <div class="legend">
-        <span style="--c:var(--nd)">Net deposit</span><span style="--c:var(--ftd)">FTDs</span>
-        <span style="--c:var(--ac)">Active clients</span><span style="--c:var(--spr)">Spread pay</span>
-      </div>
+  <div class="sthead">
+    <h2>Network standings</h2>
+    <div class="ctrls">
+      <input id="q" placeholder="Search affiliate ID">
+      <select id="sort">
+        <option value="score">Sort: tournament score</option>
+        <option value="net">Sort: net deposit</option>
+        <option value="ftd">Sort: FTDs</option>
+        <option value="active">Sort: active clients</option>
+        <option value="spread">Sort: SpreadPay</option>
+      </select>
     </div>
-    <ol class="board" id="board"></ol>
-    <button class="more" id="more" type="button"></button>
-  </section>
-</main>
+  </div>
+  <div class="tcard" id="tbl"></div>
+  <div class="hint" id="hint"></div>
 
-<footer><div class="wrap" id="foot"></div></footer>
+  <div class="foot">WELTRADE FESTIVE SHOWDOWN · SADC IB AFFILIATE COMPETITION · STANDINGS REFRESH DAILY</div>
+</div>
 
+<!-- partners-data.js is produced by the admin page. It holds percentages only, never targets. -->
+<script src="partners-data.js"></script>
 <script>
-/* ===================== DAILY UPDATE: EDIT ONLY THIS BLOCK ===================== */
-const CONFIG = {
-  start: "2026-11-15T00:00:00+02:00",   // competition start (CAT)
-  end: null,                             // e.g. "2026-12-31T23:59:59+02:00" once confirmed
-  updateDate: "26 November 2026",          // date of the data you pasted
-  winners: 3,
-  showFirst: 50                          // rows shown before "Show all"
+/* =====================================================
+   SETUP
+   ===================================================== */
+const D=window.LEADERBOARD||{affiliates:[]};
+const KPI0=[ // display order: net, ftd, active, spread
+  {key:'net',   label:'Net deposit',   desc:'Deposits minus withdrawals, USD',     unit:'usd',weight:0.15,color:'var(--c-net)'},
+  {key:'ftd',   label:'FTDs',          desc:'First-time deposits in the window',   unit:'n',  weight:0.25,color:'var(--c-ftd)'},
+  {key:'active',label:'Active clients',desc:'Clients who traded in the window',    unit:'n',  weight:0.35,color:'var(--c-active)'},
+  {key:'spread',label:'SpreadPay',     desc:'Spread-based payout, USD',            unit:'usd',weight:0.25,color:'var(--c-spread)'}
+];
+const KPIS=KPI0.map(k=>Object.assign({},k,{weight:(D.weights&&typeof D.weights[k.key]==='number')?D.weights[k.key]:k.weight}));
+const TOPN=D.topN||3;
+const START=new Date(D.startDate||D.launchDate||'2026-11-26T00:00:00+02:00');
+const END=new Date(D.endDate||'2026-12-31T23:59:59+02:00');
+const TZ='Africa/Maputo'; // Central Africa Time (CAT, UTC+2)
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fm=(d,o)=>new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:TZ},o)).format(d);
+const dLong =d=>fm(d,{day:'numeric',month:'long',year:'numeric'});
+const dShort=d=>fm(d,{day:'numeric',month:'short',year:'numeric'});
+const dDay  =d=>fm(d,{day:'numeric',month:'long'});
+const hm    =d=>fm(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const iso   =d=>new Intl.DateTimeFormat('sv-SE',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const FIRST=new Date(START.getTime()+86400000);
+const W=k=>Math.round(k.weight*100);
+const RAW=D.showFigures===true&&(D.affiliates||[]).some(a=>a.raw);
+const state={q:'',sort:'score',open:{}};
+
+/* =====================================================
+   SCORING  (each KPI is already a % of the best affiliate, calculated by the admin page)
+   ===================================================== */
+const star=(cx,cy,R,r,f)=>{const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,d=i%2?r:R;p.push((cx+d*Math.cos(a)).toFixed(2)+','+(cy+d*Math.sin(a)).toFixed(2))}return '<polygon points="'+p.join(' ')+'" fill="'+f+'"/>'};
+const FLAG_SVG={
+ 'zimbabwe':'<rect width="60" height="40" fill="#006400"/><rect y="5.7" width="60" height="28.6" fill="#FFD200"/><rect y="11.4" width="60" height="17.2" fill="#D40000"/><rect y="17.1" width="60" height="5.8" fill="#000"/><polygon points="0,0 24,20 0,40" fill="#000"/><polygon points="0,3.6 19.5,20 0,36.4" fill="#fff"/>'+star(6.2,20,5.2,2.1,'#D40000'),
+ 'zambia':'<rect width="60" height="40" fill="#198A00"/><rect x="41" y="21" width="6.2" height="19" fill="#DE2010"/><rect x="47.2" y="21" width="6.2" height="19" fill="#000"/><rect x="53.4" y="21" width="6.6" height="19" fill="#EF7D00"/><path d="M42 15 q4-8 9-5 q-2 0-3 2 q4 0 6 3 q-4-1-6 1 q-3 2-6-1z" fill="#EF7D00"/>',
+ 'ghana':'<rect width="60" height="13.4" fill="#CE1126"/><rect y="13.4" width="60" height="13.3" fill="#FCD116"/><rect y="26.7" width="60" height="13.3" fill="#006B3F"/>'+star(30,20,6.2,2.5,'#000'),
+ 'botswana':'<rect width="60" height="40" fill="#75AADB"/><rect y="14.5" width="60" height="11" fill="#fff"/><rect y="16.5" width="60" height="7" fill="#000"/>',
+ 'tanzania':'<polygon points="0,0 60,0 0,40" fill="#1EB53A"/><polygon points="60,0 60,40 0,40" fill="#00A3DD"/><line x1="-4" y1="44" x2="64" y2="-4" stroke="#FCD116" stroke-width="13"/><line x1="-4" y1="44" x2="64" y2="-4" stroke="#000" stroke-width="8.5"/>',
+ 'kenya':'<rect width="60" height="40" fill="#fff"/><rect width="60" height="12" fill="#000"/><rect y="14" width="60" height="12" fill="#BB0000"/><rect y="28" width="60" height="12" fill="#006600"/><ellipse cx="30" cy="20" rx="5.5" ry="10" fill="#BB0000" stroke="#000" stroke-width="1.4"/><line x1="30" y1="8" x2="30" y2="32" stroke="#fff" stroke-width=".9"/><ellipse cx="30" cy="20" rx="2.3" ry="3.4" fill="#fff" stroke="#000" stroke-width=".6"/>',
+ 'uganda':'<rect width="60" height="6.7" fill="#000"/><rect y="6.7" width="60" height="6.7" fill="#FCDC04"/><rect y="13.4" width="60" height="6.6" fill="#D90000"/><rect y="20" width="60" height="6.7" fill="#000"/><rect y="26.7" width="60" height="6.7" fill="#FCDC04"/><rect y="33.4" width="60" height="6.6" fill="#D90000"/><circle cx="30" cy="20" r="8" fill="#fff"/><path d="M26 25 q1.5-10 6-10 q-2.5 3 0 5.5 q1.5 2.5-1 4.5z" fill="#4a4a4a"/>',
+ 'rwanda':'<rect width="60" height="20" fill="#00A1DE"/><rect y="20" width="60" height="10" fill="#FAD201"/><rect y="30" width="60" height="10" fill="#20603D"/><circle cx="48" cy="10" r="3.4" fill="#FAD201"/><circle cx="48" cy="10" r="6" fill="none" stroke="#FAD201" stroke-width="1.5" stroke-dasharray="1.4 1.8"/>',
+ 'south africa':'<rect width="60" height="20" fill="#DE3831"/><rect y="20" width="60" height="20" fill="#002395"/><path d="M0 0 L25 20 L0 40" fill="none" stroke="#fff" stroke-width="10"/><line x1="25" y1="20" x2="62" y2="20" stroke="#fff" stroke-width="10"/><path d="M0 0 L25 20 L0 40" fill="none" stroke="#007749" stroke-width="6.4"/><line x1="25" y1="20" x2="62" y2="20" stroke="#007749" stroke-width="6.4"/><polygon points="0,4 17,20 0,36" fill="#FFB612"/><polygon points="0,8 12,20 0,32" fill="#000"/>',
+ 'namibia':'<polygon points="0,0 60,0 0,40" fill="#003580"/><polygon points="60,0 60,40 0,40" fill="#009543"/><line x1="-4" y1="44" x2="64" y2="-4" stroke="#fff" stroke-width="13"/><line x1="-4" y1="44" x2="64" y2="-4" stroke="#D21034" stroke-width="8.5"/><circle cx="11" cy="9" r="3.6" fill="#FFCE00"/><circle cx="11" cy="9" r="5.8" fill="none" stroke="#FFCE00" stroke-width="1.6" stroke-dasharray="1.6 1.4"/>',
+ 'malawi':'<rect width="60" height="13.4" fill="#000"/><rect y="13.4" width="60" height="13.3" fill="#CE1126"/><rect y="26.7" width="60" height="13.3" fill="#339E35"/><path d="M22 13.4 A8 8 0 0 1 38 13.4 Z" fill="#CE1126"/><path d="M19 13.4 A11 11 0 0 1 41 13.4" fill="none" stroke="#CE1126" stroke-width="1.6" stroke-dasharray="1.2 1.4"/>'
 };
-
-/* Yesterday's DATA goes here (cut it from DATA below and paste it here). Leave [] on the first day. */
-const PREVIOUS = [
-];
-
-/* Today's data: copy column S (S4:S3003) from the Results sheet and paste between the brackets.
-   Format: [IB code, Net deposit %, FTD %, Active clients %, Spread pay %] — % of the leader on that KPI. */
-const DATA = [
-[28805,0,0,1.5,0.6],
-[37210,0.4,0,3,3],
-[44134,0,0,1.5,0.2],
-[58077,0,0,3,0.3],
-[60934,0,0,0,0],
-[61460,2,0,4.5,0.6],
-[62711,0,0,0.8,0],
-[63010,3.5,0,10.5,3.2],
-[63272,0,0,2.3,0],
-[63820,0.5,16.7,3,2.6],
-[63959,0.1,16.7,10.5,2.2],
-[64028,0,0,3,0.4],
-[64032,0,0,0.8,0.5],
-[64211,1.4,0,7.5,1.1],
-[64373,0,0,1.5,1],
-[64417,15.5,0,13.5,2.5],
-[64421,20.8,0,49.6,10.5],
-[64634,0,0,5.3,4.5],
-[64697,0,0,0,0],
-[64771,0,0,2.3,1.1],
-[64850,0,0,0,0],
-[64908,0.7,16.7,3.8,0.2],
-[64909,0,0,6,0.5],
-[64960,0,0,1.5,3.2],
-[64969,3.4,0,13.5,12.8],
-[65263,3.8,0,3.8,2.4],
-[65549,5.8,33.3,3.8,4.5],
-[65567,0,0,1.5,0.8],
-[65663,0,0,3.8,0.9],
-[66419,11.8,33.3,100,61.2],
-[66422,0.1,0,1.5,0.1],
-[66425,0.3,0,2.3,0.5],
-[66427,1,0,15,2.1],
-[66431,4.6,0,2.3,0.2],
-[66434,0,0,1.5,0.5],
-[66458,0.3,0,2.3,0.4],
-[66461,0,0,1.5,0.7],
-[66471,100,0,3,25.4],
-[66472,0.5,0,3.8,0.5],
-[66678,0,0,0.8,0],
-[66690,0.7,0,3.8,0.3],
-[66696,0,0,3,0.1],
-[66699,0.1,0,0.8,1.3],
-[66704,0.4,16.7,3,0.1],
-[66707,0,0,1.5,0.8],
-[66723,0,0,0.8,0],
-[66733,0,0,30.1,8.7],
-[66743,0,0,0.8,0.2],
-[66746,0,0,4.5,0.5],
-[66787,0,0,0.8,0.6],
-[66806,0,0,0.8,0.1],
-[66818,0,0,1.5,1],
-[66855,0,0,2.3,0.8],
-[66862,0,0,0.8,0.1],
-[66872,0.4,0,3.8,0.1],
-[66915,1.6,0,9.8,0.5],
-[66922,5,0,66.2,16.4],
-[66933,0,0,3.8,0.2],
-[66937,0.2,0,15,2.4],
-[66939,0,0,0.8,0.1],
-[66958,0,0,0.8,0.8],
-[66968,9.9,16.7,36.8,7.4],
-[66987,0,0,6.8,1.6],
-[67005,0.2,0,1.5,0.4],
-[67006,0.3,0,1.5,0.1],
-[67048,8.8,0,10.5,3.2],
-[67052,0.1,0,5.3,1.2],
-[67061,0.2,0,0.8,0.1],
-[67063,0,0,3.8,0.3],
-[67067,0,0,0,0],
-[67082,0.7,0,3.8,0.3],
-[67083,0.9,0,3,1.6],
-[67111,0,0,0.8,0.1],
-[67115,2.3,0,1.5,0.3],
-[67120,1.3,0,3,0.8],
-[67126,0,0,1.5,0.1],
-[67154,0,0,0.8,0.1],
-[67155,0.1,0,3,1.3],
-[67164,0,0,0.8,0.1],
-[67167,0.3,0,1.5,0.2],
-[67211,2.1,0,8.3,1.3],
-[67212,0.8,0,12.8,0.8],
-[67216,0,0,0.8,0],
-[67219,0.4,0,1.5,0.1],
-[67231,0.4,0,3.8,0.6],
-[67252,0.1,0,0.8,0],
-[67265,0,0,0.8,0.1],
-[67280,0,0,0.8,0],
-[67294,2.8,16.7,30.8,9.2],
-[67302,0,0,0.8,0],
-[67304,0,0,0.8,0],
-[67310,1.4,0,3.8,1.2],
-[67315,1.6,0,2.3,1.1],
-[67317,6.5,0,16.5,9.4],
-[67330,0.2,0,0.8,0.3],
-[67338,0.1,0,0.8,0],
-[67358,0.4,0,1.5,0.5],
-[67361,2.2,0,6.8,0.9],
-[67362,0.4,0,0.8,0.1],
-[67375,1.4,0,4.5,6],
-[67378,0,0,0,0],
-[67379,0.1,16.7,6.8,0.2],
-[67380,0,0,1.5,0],
-[67389,0,0,1.5,0.1],
-[67390,12.3,16.7,11.3,5.3],
-[67416,0,0,0.8,0.1],
-[67429,0,0,0.8,0.2],
-[67430,0,0,0.8,0.2],
-[67433,2.6,16.7,6.8,1],
-[67442,3.3,0,4.5,1.3],
-[67462,0.2,0,4.5,1.5],
-[67463,0.7,0,0.8,0],
-[67477,0.1,0,0.8,0],
-[67481,0,0,0,0],
-[67502,0,0,0.8,0.1],
-[67505,0,0,0.8,0.2],
-[67560,0.4,0,2.3,0.1],
-[67596,1.4,16.7,1.5,0.5],
-[67598,0.5,0,0.8,0.5],
-[67613,0.4,0,0,0],
-[67617,0,0,0.8,0],
-[67618,0.9,0,2.3,0.4],
-[67620,3.3,0,3,0.5],
-[67621,0,0,0.8,0],
-[67624,0,0,0,0],
-[67626,0,0,0.8,0],
-[67628,0,0,0,0],
-[67630,0,0,0.8,0],
-[67636,0,0,1.5,0.1],
-[67639,0.1,0,0.8,0],
-[67640,0.3,0,4.5,0.6],
-[67644,0,0,3,3.3],
-[67645,0.2,0,3,0.6],
-[67646,3.3,0,1.5,1.1],
-[67647,0,0,0,0],
-[67649,0.2,0,1.5,0.1],
-[67650,0,0,0.8,0],
-[67651,0,0,0,0],
-[67655,0.2,0,1.5,0.1],
-[67657,0,0,0.8,0.2],
-[67659,0,0,0.8,1.1],
-[67663,0.1,0,1.5,0],
-[67671,0,0,0.8,0.2],
-[67675,0.1,0,0.8,0.1],
-[67679,0.1,0,0.8,0.1],
-[67692,0.2,0,8.3,1.4],
-[67703,0,0,0,0],
-[67714,0.6,0,3,0.4],
-[67722,0,0,0.8,0],
-[67733,0.1,0,0,0],
-[67740,0,0,0.8,0],
-[67749,0.2,0,0.8,0],
-[67751,0.2,0,1.5,0],
-[67754,0,0,6.8,5.9],
-[67764,0.2,0,2.3,0.1],
-[67765,1.7,0,3,1.3],
-[67766,0.1,0,0,0],
-[67769,0,16.7,3,1.1],
-[67774,0,0,0.8,0.4],
-[67775,0,0,0.8,0],
-[67778,0,16.7,5.3,0.3],
-[67780,0.2,0,1.5,0.1],
-[67784,0.4,0,0.8,0.1],
-[67786,0,0,0.8,0],
-[67788,0,0,2.3,1.9],
-[67798,0.7,0,2.3,0.3],
-[67802,0,0,1.5,0.3],
-[67806,0.2,0,0.8,0.1],
-[67809,0,16.7,12,1.5],
-[67812,0.6,0,2.3,0.6],
-[67816,4.8,33.3,12,2.9],
-[67821,0,16.7,1.5,0.1],
-[67824,0,0,0.8,0],
-[67826,0,0,0.8,0],
-[67835,0.1,0,0,0],
-[67838,0.2,0,0.8,0.1],
-[67843,0.3,0,1.5,0.1],
-[67844,0.2,0,0.8,0],
-[67845,0,0,0.8,0],
-[67848,0,0,0.8,0.1],
-[67849,0.1,0,0.8,0],
-[67852,0.8,0,2.3,0.3],
-[67862,0.1,0,0.8,0],
-[67866,0.1,0,0.8,0],
-[67881,0.6,0,0,0],
-[67907,0,0,0.8,0],
-[67911,0.4,0,1.5,0.1],
-[67913,0.2,0,0.8,0.3],
-[67916,0.8,0,9.8,1],
-[67919,0,0,3,2.2],
-[67920,0.2,0,3,1],
-[67925,0,0,0.8,0.6],
-[67932,0.1,0,1.5,0.1],
-[67953,0.2,0,0.8,0],
-[67954,0.3,0,0.8,0.2],
-[67974,0,0,0.8,0],
-[67987,0,0,0.8,0],
-[68002,0.2,0,0.8,0.1],
-[68008,0,0,2.3,0.4],
-[68041,0.2,0,1.5,0.2],
-[68049,0,0,0,0],
-[68064,0,0,1.5,0.2],
-[68074,0,0,3,0.2],
-[68081,0.2,0,0.8,0],
-[68088,0,0,0.8,0],
-[68089,0.4,0,0.8,0],
-[68092,0,0,0.8,0.1],
-[68093,0,0,10.5,1.2],
-[68114,0,0,3,1.6],
-[68119,0,0,0.8,0],
-[68120,0,0,0.8,0],
-[68153,0.4,0,3,2.3],
-[68160,0,0,0,0],
-[68162,0,0,0.8,0],
-[68167,0.1,0,0.8,0],
-[68199,0,0,0.8,0],
-[68205,0,0,1.5,1.2],
-[68211,0,0,0.8,0],
-[68265,0,0,0,0],
-[68271,0,0,0.8,0],
-[68308,0.4,0,0.8,0.3],
-[68318,0,0,0.8,0],
-[68337,0,0,0.8,0],
-[68346,0.3,0,5.3,0.4],
-[68389,0.1,16.7,1.5,0.1],
-[68391,0.2,0,0.8,0],
-[68393,0.1,0,1.5,0.4],
-[68426,0,0,0,0],
-[68429,0,16.7,3.8,0.3],
-[68443,1.6,0,0.8,0.1],
-[68454,0.1,0,2.3,0.2],
-[68457,0,0,0,0],
-[68475,0.2,0,1.5,0.4],
-[68481,0,16.7,0,0],
-[68528,10.1,0,24.1,23.5],
-[68549,0.1,0,0.8,0.2],
-[68574,0.1,0,0.8,0],
-[68576,0.2,0,0.8,0],
-[68607,0,0,6,0.7],
-[68642,1,0,2.3,0.6],
-[68646,0,0,3.8,2.1],
-[68651,0.3,0,2.3,0.1],
-[68661,0.2,0,1.5,0.4],
-[68687,0,0,0,0],
-[68697,0.2,0,0.8,0],
-[68705,0,0,0.8,0],
-[68721,0,0,24.8,13],
-[68734,1,0,0.8,0.9],
-[68763,0,0,2.3,1.2],
-[68773,0,0,2.3,0.5],
-[68782,0,0,0.8,0.1],
-[68791,0,0,0.8,0],
-[68794,0,0,0.8,0.2],
-[68861,0.4,0,0.8,0.1],
-[68911,0,0,0.8,0.1],
-[68927,0,0,0.8,0],
-[69000,0,0,2.3,0.6],
-[69004,0,0,0.8,0],
-[69017,0,0,0.8,0],
-[69025,0,0,0.8,0.3],
-[69037,0.1,0,1.5,0.1],
-[69060,0,0,0.8,0.1],
-[69082,0.6,0,1.5,0.5],
-[69132,0.1,0,0.8,0],
-[69151,4.5,0,3.8,3.4],
-[69156,1.1,0,3.8,1.6],
-[69166,0.9,0,0.8,0.6],
-[69171,0.1,0,0.8,0.1],
-[69173,0,0,0.8,0.1],
-[69179,0.8,0,0.8,0],
-[69184,0,0,3,2.1],
-[69210,0,0,0.8,0.1],
-[69233,2.4,0,1.5,2.5],
-[69239,0,0,0.8,0],
-[69270,0.1,0,0.8,0],
-[69379,0,0,0,0],
-[69441,1,0,0.8,1.1],
-[69449,0,0,0.8,0],
-[69461,0.1,0,1.5,0],
-[69534,0,0,2.3,0.1],
-[69555,0.1,0,3,0.1],
-[69559,0,0,1.5,0.2],
-[69593,0.1,0,1.5,0.1],
-[69634,0.1,16.7,0,0],
-[69643,0,0,0.8,0.2],
-[69647,0,0,2.3,0.2],
-[69649,0,0,1.5,0],
-[69685,0.3,0,0.8,0.1],
-[69686,0.1,0,0.8,0],
-[69707,0,0,0.8,0.1],
-[69735,0.3,0,0.8,0.1],
-[69764,0.6,0,6.8,2.4],
-[69774,0.8,0,5.3,0.7],
-[69776,0,0,3,0.1],
-[69778,0.4,0,1.5,0.4],
-[69803,2,0,17.3,2.3],
-[69804,0,0,0.8,0.2],
-[69844,0.1,0,0.8,0],
-[69851,2.8,16.7,1.5,0.1],
-[69856,0,0,0.8,0],
-[69869,2,0,0.8,0.4],
-[69946,0,0,0.8,0],
-[69955,0.1,0,0.8,0],
-[69957,0,0,0.8,0],
-[69968,0,0,0.8,0],
-[70002,0.9,0,1.5,0.4],
-[70008,0.3,0,1.5,0.1],
-[70141,0.1,0,0.8,0],
-[70167,0,50,62.4,100],
-[70176,0.4,0,1.5,0.2],
-[70182,2.2,0,1.5,0.7],
-[70231,0.1,0,0.8,0.1],
-[70233,0,16.7,1.5,0.3],
-[70243,0.3,0,0.8,0.1],
-[70254,0,0,0.8,1.4],
-[70335,0,0,1.5,0],
-[70369,0.8,0,1.5,0.2],
-[70371,2,0,2.3,0.1],
-[70378,0.1,0,0,0],
-[70409,1.5,0,4.5,1.3],
-[70438,0.1,16.7,0.8,0.3],
-[70443,0.1,0,0.8,0],
-[70444,0.1,0,2.3,0.2],
-[70459,2.5,0,1.5,1.4],
-[70462,0,0,0.8,0],
-[70501,0.8,0,7.5,0.5],
-[70510,0.1,0,0.8,0.1],
-[70514,0,0,0,0],
-[70537,0,0,3,3.5],
-[70605,0.1,16.7,1.5,0.4],
-[70630,0.2,0,0.8,0.3],
-[70839,0.4,0,1.5,0.3],
-[70932,0,0,0.8,0],
-[70993,0,0,1.5,0.2],
-[71098,13.8,0,2.3,3.7],
-[71129,0.1,0,0.8,0.1],
-[71206,1.2,0,8.3,2.9],
-[71230,0,0,0.8,1.1],
-[71262,0,0,0.8,0.2],
-[71291,0,0,3.8,0.5],
-[71318,0.2,0,0.8,0.6],
-[71362,0.2,0,3.8,0.3],
-[71407,0,0,0.8,0],
-[71423,0,0,0.8,0.1],
-[71436,3.1,0,8.3,2.7],
-[71462,0.9,16.7,2.3,0.4],
-[71543,0,0,0.8,0],
-[71626,0,0,5.3,0.7],
-[71657,0,0,0,0],
-[71672,2.4,0,2.3,0.8],
-[71676,4.2,16.7,8.3,2],
-[71727,0,0,0.8,0],
-[71739,0.1,16.7,0.8,0],
-[71744,1,0,0.8,0.2],
-[71773,0,0,0,0],
-[71785,0.4,0,1.5,0],
-[71794,0,0,0.8,0.1],
-[71803,0,0,0.8,0.5],
-[71898,0,0,0.8,0],
-[71965,9.3,16.7,0.8,3],
-[71981,0.4,0,0.8,1.2],
-[72013,0,0,0,0],
-[72016,0,0,0.8,0.1],
-[72024,1.1,0,5.3,0.8],
-[72075,0.6,16.7,3.8,0.6],
-[72080,10.2,16.7,20.3,6.1],
-[72087,0,0,0,0],
-[72091,4.7,0,18,10.4],
-[72144,0.3,0,0.8,0.1],
-[72159,0.1,0,0.8,0],
-[72173,0,0,0.8,0.6],
-[72183,0,0,3,2.2],
-[72185,0.9,0,0.8,0.4],
-[72186,0.1,0,0.8,0],
-[72254,0.7,0,6.8,0.7],
-[72267,0,0,0,0],
-[72277,0,0,1.5,0.2],
-[72327,0,0,1.5,0],
-[72380,0.5,0,0.8,0.2],
-[72408,0.1,0,3,1.1],
-[72409,0.2,0,1.5,0.1],
-[72463,5.7,0,0.8,0.5],
-[72496,1,0,0.8,0.2],
-[72546,0,0,0.8,0],
-[72554,0,0,1.5,2.2],
-[72580,3.9,0,3.8,0.6],
-[72612,0,0,6,2.7],
-[72673,0.5,0,1.5,0.1],
-[72700,0,0,0.8,2.8],
-[72765,0.5,33.3,14.3,1],
-[72799,0.4,0,6.8,0.9],
-[72801,0,0,0.8,0.1],
-[72844,0,0,0.8,0.3],
-[72868,0,0,2.3,0],
-[72915,2.1,0,11.3,3.3],
-[72933,5.8,0,14.3,4.5],
-[72935,0,0,0.8,0],
-[72957,0,0,0.8,0],
-[72967,0.2,0,1.5,0.2],
-[72989,0.5,0,4.5,0.9],
-[73019,0,0,1.5,0.2],
-[73042,0.8,0,1.5,0.3],
-[73053,0,0,0.8,0],
-[73101,0.1,0,1.5,0.1],
-[73193,0,0,2.3,0.5],
-[73244,0.1,0,0.8,0],
-[73265,0.2,0,0.8,0],
-[73279,0,0,0.8,0],
-[73286,0,0,0.8,1.2],
-[73294,2.4,0,6,7.6],
-[73297,0.7,0,2.3,1.4],
-[73326,0,0,0.8,0.1],
-[73367,0.2,0,0.8,0],
-[73405,1.1,0,0.8,1.3],
-[73445,0,0,2.3,2.7],
-[73446,0,0,0.8,0],
-[73451,0,0,0.8,0],
-[73534,0,0,1.5,3.3],
-[73557,0,0,0.8,0],
-[73579,15.3,0,8.3,8.6],
-[73653,0,0,0.8,0],
-[73757,0,0,0.8,0],
-[73780,0.3,0,1.5,0.2],
-[73812,0,0,0,0],
-[73839,0,0,0,0],
-[73874,0.1,0,7.5,1],
-[73877,0.2,0,0.8,0.3],
-[73912,0.2,0,0.8,0],
-[73961,0,0,0.8,0.1],
-[73974,0,0,0.8,0],
-[73977,0,0,0.8,0.1],
-[73978,0,0,0.8,0],
-[73990,2,0,1.5,0.7],
-[74017,0,0,0.8,0],
-[74019,2.4,0,8.3,2.9],
-[74038,0,0,0.8,0],
-[74043,0,0,0.8,0.1],
-[74058,0,0,0.8,0.4],
-[74087,0.2,0,1.5,1.6],
-[74088,0.2,0,1.5,0.2],
-[74114,0.3,0,0.8,0.5],
-[74140,0.5,0,0.8,0],
-[74167,0,0,0.8,0.1],
-[74215,0,0,0.8,0],
-[74242,0,0,0.8,0],
-[74269,0.2,0,1.5,0],
-[74290,0,0,0,0],
-[74291,0,0,0.8,0],
-[74297,0,0,0.8,0],
-[74323,0.5,0,0.8,0.2],
-[74324,0.1,0,0,0],
-[74436,0,0,0.8,0],
-[74453,0,0,0.8,0],
-[74461,0,0,2.3,0],
-[74463,0,0,3,0.2],
-[74480,10,0,0.8,11],
-[74551,0,0,0.8,0],
-[74555,0.6,0,3,0.3],
-[74564,0,0,0.8,0.2],
-[74574,0,0,0.8,0],
-[74583,0,0,0.8,0],
-[74589,0.9,0,3,0.5],
-[74746,0,0,0.8,0],
-[74771,0,0,0.8,0],
-[74785,0,0,0.8,0],
-[74791,0.2,0,6,1.3],
-[74810,0.1,0,0.8,0.1],
-[74834,0,0,0.8,0],
-[74937,0,0,0.8,0.1],
-[74962,0,0,0.8,0],
-[75044,2,0,1.5,0.1],
-[75071,0,0,3,0.3],
-[75130,0.3,0,4.5,1.7],
-[75132,0,0,1.5,0.1],
-[75176,0,0,0,0],
-[75264,0,0,0.8,0],
-[75280,0,0,0.8,1.5],
-[75282,0,0,0.8,0.6],
-[75283,0.3,0,0.8,0.1],
-[75348,0,0,0.8,0.2],
-[75388,0.2,0,5.3,0.3],
-[75414,0,0,0.8,0],
-[75435,0,0,0.8,0.1],
-[75485,0.1,0,10.5,1.6],
-[75527,0,0,0.8,0.1],
-[75574,0,0,0.8,0],
-[75602,1.3,0,0.8,0.3],
-[75605,0,0,1.5,0],
-[75608,1.5,0,1.5,1.5],
-[75647,0.2,16.7,0.8,0],
-[75650,0.5,0,1.5,0],
-[75696,0,0,0.8,0],
-[75741,0.8,0,1.5,0.2],
-[75825,0,0,0.8,0],
-[75840,0.2,0,0.8,0.1],
-[75876,0,0,0.8,0],
-[75892,2.6,0,6.8,1.1],
-[75898,0.2,0,2.3,0.2],
-[75938,0,0,0.8,0],
-[75958,2.6,50,33.8,7.1],
-[76006,0.4,0,3,0.1],
-[76013,0,0,2.3,0],
-[76052,1.7,0,1.5,0.2],
-[76053,0,0,0.8,0],
-[76054,0,0,1.5,0.3],
-[76057,0,0,0.8,0.2],
-[76076,0,0,0,0],
-[76081,0.5,0,0.8,0.2],
-[76136,0,0,3,0.5],
-[76161,0,0,0.8,0],
-[76201,0.3,0,0.8,0.6],
-[76203,0.7,0,1.5,0],
-[76206,0.9,0,2.3,0.2],
-[76219,0.6,0,4.5,3.5],
-[76234,0,0,2.3,0.2],
-[76235,0,0,0.8,1.8],
-[76259,0,0,0.8,0],
-[76260,0.1,0,2.3,0.3],
-[76274,1,0,2.3,0.6],
-[76348,0,0,0,0],
-[76377,0.1,0,0.8,0.4],
-[76415,0,0,0.8,0],
-[76449,0.3,16.7,0,0],
-[76450,0,0,0.8,0],
-[76454,0.4,0,3,0.6],
-[76457,0,0,0.8,0],
-[76458,0,0,0.8,0],
-[76477,0,0,0.8,0],
-[76489,1.4,0,5.3,1.8],
-[76493,16.6,16.7,82.7,99.6],
-[76506,0,0,17.3,27.4],
-[76519,0,0,0.8,0],
-[76523,0,0,0.8,0.1],
-[76545,0,0,0,0],
-[76608,0,0,1.5,0],
-[76621,1.2,0,1.5,0.2],
-[76639,0,0,0.8,0],
-[76725,0,0,0.8,0.6],
-[76729,0,0,4.5,3.9],
-[76735,0,0,0.8,0.2],
-[76771,0,33.3,56.4,29.7],
-[76836,0,16.7,19.5,27.3],
-[76879,0,0,1.5,0.2],
-[76896,0,0,0,0],
-[76910,0,0,0.8,0.8],
-[76959,0.2,0,0.8,0],
-[76966,0,0,2.3,1.1],
-[76984,0,0,0.8,0.2],
-[76996,0,0,0.8,0],
-[77046,0.1,0,0.8,1],
-[77069,0.2,16.7,1.5,1.8],
-[77071,0,0,1.5,0],
-[77072,0,0,1.5,0.2],
-[77078,0.2,0,2.3,0.1],
-[77176,0.1,0,0.8,0.2],
-[77204,0,0,0.8,0.2],
-[77209,0,0,0.8,4.8],
-[77249,0,0,3,0.1],
-[77281,2.4,0,7.5,1],
-[77321,0.3,0,3.8,0.6],
-[77384,0,0,0.8,0],
-[77466,0.3,0,0.8,0.2],
-[77517,0.1,0,0.8,0.1],
-[77583,0.6,0,1.5,0.1],
-[77585,0.4,33.3,3,2.8],
-[77599,0.3,0,0.8,0.3],
-[77626,0,33.3,2.3,1.5],
-[77635,0,0,0.8,0],
-[77638,0,0,2.3,0.4],
-[77654,0,0,1.5,0.6],
-[77713,0.2,0,1.5,0.7],
-[77715,0,0,1.5,0.1],
-[77765,0,0,0.8,0],
-[77781,0,0,0.8,0.1],
-[77826,0.1,0,0.8,0],
-[77845,0,0,2.3,1.6],
-[77869,0,0,3,2.1],
-[77899,0,0,0.8,0.8],
-[77942,0,0,1.5,0.1],
-[77956,0,0,0.8,0],
-[77969,2.9,0,1.5,0.3],
-[78004,0.2,0,1.5,0.8],
-[78008,0.1,0,1.5,0.2],
-[78015,0,0,3,0.7],
-[78019,0,0,1.5,0.4],
-[78100,0,0,0.8,0.3],
-[78141,0,0,0.8,0],
-[78196,31.5,0,1.5,2.1],
-[78199,1,0,0.8,0],
-[78267,4.2,0,1.5,1.3],
-[78350,1.5,0,1.5,0.2],
-[78370,0,0,1.5,0.2],
-[78371,0,0,0.8,0],
-[78441,0,0,0.8,0],
-[78446,0,0,0.8,0],
-[78449,0,0,0.8,0.1],
-[78513,0,0,2.3,0],
-[78614,0,0,0.8,0],
-[78650,9,100,72.9,18.2],
-[78654,0,0,0.8,0],
-[78720,0,0,0.8,0.1],
-[78737,0,0,0,0],
-[78746,0,0,7.5,17],
-[78747,1,0,0.8,0],
-[78846,0.5,0,2.3,1.3],
-[78853,21.4,0,1.5,1.6],
-[78950,0,0,0.8,0],
-[78973,15.1,16.7,23.3,6.7],
-[79029,0.1,0,0.8,0.3],
-[79124,0,0,0.8,0],
-[79177,0,0,0.8,0],
-[79200,0,0,0.8,0],
-[79202,0.6,0,0.8,1.3],
-[79203,0,0,0.8,0],
-[79245,5.8,0,14.3,10.4],
-[79247,0,0,0.8,0],
-[79253,0,0,0.8,0.1],
-[79256,0,0,0,0],
-[79285,0,0,0.8,0],
-[79332,0,0,0.8,0],
-[79336,0.6,0,1.5,0.2],
-[79339,10.5,0,0.8,4.7],
-[79401,0.6,0,1.5,0.3],
-[79453,1.5,0,0,0],
-[79501,0.1,0,0.8,0.2],
-[79543,0,0,0.8,0],
-[79578,0.5,0,6,1.1],
-[79585,1.8,0,0.8,0.2],
-[79600,0.6,0,0.8,0],
-[79610,0,0,0.8,0],
-[79641,5.2,0,26.3,12.9],
-[79701,0,0,0.8,0],
-[79705,0.2,0,1.5,0.1],
-[79707,0,0,0.8,0.3],
-[79743,0,0,0.8,0],
-[79778,0.5,0,0.8,0.1],
-[79811,0.1,0,0.8,0],
-[79858,0,0,0.8,0],
-[79925,0.2,0,0.8,0.2],
-[79978,0,0,0.8,0],
-[80007,0.2,0,1.5,0.5],
-[80019,0.8,0,0.8,0.2],
-[80024,0,0,0,0],
-[80130,1.2,0,5.3,0.5],
-[80174,0,0,0.8,0],
-[80217,0,0,0,0],
-[80310,0,0,0.8,0],
-[80313,0,0,2.3,0.3],
-[80365,0,0,0.8,0],
-[80379,0,0,0.8,0],
-[80491,0,0,0.8,0.1],
-[80495,0,0,0.8,0],
-[80646,0,0,0.8,0],
-[80664,0.4,0,1.5,0.1],
-[80711,0,0,0,0],
-[80798,0,0,0.8,0],
-[80814,0,0,0.8,0],
-[80816,0,0,3.8,0.2],
-[80832,0.3,0,0.8,0.1],
-[80857,1,0,0.8,0.5],
-[80924,0,0,3.8,0.1],
-[81018,0,0,1.5,0.1],
-[81112,0,0,0.8,0],
-[81118,0.1,0,0.8,0.1],
-[81125,1.8,0,0.8,0.2],
-[81151,12.5,0,0.8,4],
-[81152,0,0,0,0],
-[81193,1.3,0,0.8,1.1],
-[81203,0,0,0.8,0],
-[81218,0,0,0.8,0],
-[81249,0,0,0.8,0],
-[81296,0,0,0.8,0],
-[81356,0,0,0.8,0.1],
-[81392,0.4,0,0.8,0],
-[81445,0,0,0.8,0],
-[81448,0,0,0.8,0],
-[81478,1.7,33.3,6,0.4],
-[81486,0.1,0,0.8,0],
-[81538,0,0,0.8,0.2],
-[81596,0.1,0,3,0.1],
-[81641,0,0,0.8,0],
-[81665,1,0,0.8,0],
-[81728,0,0,0.8,0],
-[81824,0.9,0,0.8,0.9],
-[81825,0,0,0.8,0.2],
-[81856,0,16.7,0.8,0],
-[81970,13.2,0,1.5,4.1],
-[82050,0,0,0.8,0],
-[82069,0.1,0,0.8,0.1],
-[82075,0,0,0.8,0.1],
-[82093,0,0,3,0],
-[82107,0.8,0,3,0.2],
-[82114,0.9,0,7.5,1.7],
-[82131,3.3,16.7,2.3,1.3],
-[82170,0.6,0,0.8,0.5],
-[82243,0.4,0,4.5,0.5],
-[82256,0,0,0,0],
-[82320,0.1,0,0,0],
-[82340,1.5,0,6,0.7],
-[82412,0,0,0.8,0],
-[82422,0,0,0,0],
-[82425,0.1,0,0,0],
-[82466,0.2,0,0.8,0.2],
-[82477,5.4,50,15,6],
-[82554,0,0,0.8,0],
-[82654,0.3,0,3.8,0.1],
-[82656,0,0,0.8,0.1],
-[82821,0,0,0.8,0],
-[82847,0.4,0,0.8,0.6],
-[82848,0.1,0,0.8,0],
-[82878,0,0,0.8,0],
-[82918,0,0,0,0],
-[82938,0,0,0.8,0],
-[82980,0.1,0,0.8,0],
-[83006,0,0,0,0],
-[83015,0.1,0,2.3,0.1],
-[83041,0,0,0.8,0.1],
-[83043,0,0,0.8,0],
-[83162,0.2,0,0.8,0],
-[83193,0,0,2.3,0.4],
-[83309,0,0,0.8,0],
-[83327,0.3,0,1.5,0.3],
-[83330,0.2,0,1.5,0.1],
-[83388,0,0,0.8,0.1],
-[83468,0,0,0.8,0],
-[83515,0,0,0.8,0.1],
-[83682,0,0,0.8,0],
-[83793,0,0,0.8,0.3],
-[83888,0.2,0,2.3,0.6],
-[83894,2.3,0,3,1.2],
-[83896,0,0,0.8,0],
-[83897,0,0,2.3,0],
-[83957,0.1,0,2.3,0.4],
-[83967,0.1,0,3,0.2],
-[84041,0.4,0,0,0],
-[84070,0,0,2.3,0],
-[84079,0,0,0.8,0],
-[84144,0,0,0.8,0.1],
-[84255,0,0,1.5,0.5],
-[84364,0.1,0,0.8,0.6],
-[84370,0,0,1.5,1.6],
-[84375,0,0,0.8,0],
-[84460,0,0,0.8,0.1],
-[84519,0,0,0.8,0.1],
-[84555,0,0,7.5,0.9],
-[84653,0,0,0.8,0],
-[84678,0,0,0.8,0.2],
-[84714,0,0,0,0],
-[84742,0,0,0.8,0],
-[84792,6,0,1.5,1.1],
-[84799,0,0,0.8,0],
-[84803,0,0,0.8,0],
-[84942,0,0,0.8,0.2],
-[84948,0,0,0.8,0.3],
-[84990,0,0,1.5,0.8],
-[85056,0,0,0.8,0],
-[85268,0.1,0,1.5,0.1],
-[85270,1.2,0,3,3.9],
-[85295,0.3,0,0.8,0.9],
-[85328,0,0,1.5,0],
-[85329,0,0,1.5,0.5],
-[85362,0,0,0.8,0.1],
-[85376,1.5,0,0.8,0.8],
-[85380,0,0,0.8,0],
-[85384,0,0,0.8,0.5],
-[85447,0,0,3.8,0.2],
-[85654,0,0,0.8,0],
-[85723,0,0,0.8,0.1],
-[85894,0.2,0,4.5,0.5],
-[85998,0,0,0.8,0],
-[86038,0,0,0.8,28.8],
-[86140,0,0,0.8,0],
-[86222,1.2,0,4.5,1.5],
-[86268,0,0,0.8,0.1],
-[86282,0,0,1.5,1],
-[86428,0,0,0.8,0],
-[86446,0.1,0,0.8,0],
-[86522,0.8,0,3,0.2],
-[86598,0,0,0.8,0],
-[86695,0.1,16.7,0.8,0.7],
-[86698,0,0,0.8,0],
-[86700,0.3,0,0.8,0.3],
-[86738,1,16.7,0.8,0],
-[86755,0,0,0.8,0],
-[86767,0.2,0,0,0],
-[86871,0,0,1.5,0.4],
-[86930,0,0,0.8,0],
-[86942,0.2,0,2.3,0.7],
-[86958,0,0,0.8,0],
-[86994,1.4,0,6,1.7],
-[87020,0.1,0,2.3,1.5],
-[87065,0,0,0.8,0],
-[87066,0.1,0,0,0],
-[87115,0,0,0.8,0],
-[87119,0,0,0.8,0],
-[87149,0,0,0.8,0],
-[87294,0,0,0.8,0],
-[87402,0,0,0.8,0],
-[87535,0,0,0,0],
-[87550,0,0,0.8,0],
-[87655,0,0,1.5,0],
-[87717,0.1,0,0.8,0],
-[87793,0,0,0.8,0.1],
-[87845,0,0,0,0],
-[87940,0,0,0.8,0],
-[88026,0.1,0,0.8,0],
-[88044,0.2,0,0.8,0.1],
-[88098,0,0,0,0],
-[88115,0,0,0,0],
-[88201,0.1,0,0.8,0.3],
-[88358,0.1,0,1.5,1.4],
-[88404,0.2,0,0.8,0],
-[88451,0.1,16.7,1.5,0.1],
-[88510,0,0,0.8,0],
-[88549,0.3,0,3,1.2],
-[88552,0.1,0,0.8,0],
-[88620,0,0,0.8,0],
-[88794,0,0,3,0.2],
-[88840,0,0,0.8,0],
-[88858,0.1,0,0.8,0.3],
-[88871,0.3,0,1.5,0.1],
-[88942,0,0,0.8,0],
-[88986,5.3,50,59.4,12.5],
-[89003,0,0,0.8,0],
-[89022,0,0,3,1.3],
-[89048,0,0,0.8,0],
-[89061,0,0,0.8,0],
-[89128,0,0,0.8,0],
-[89320,0.1,0,0.8,0],
-[89329,0,0,0,0],
-[89354,0,0,1.5,0],
-[89363,0,0,0.8,0.1],
-[89489,0.1,0,0.8,0],
-[89517,0.5,0,0.8,0.1],
-[89543,0.2,0,0.8,0.1],
-[89552,0,0,0.8,0],
-[89582,0,0,0,0],
-[89616,0,0,0.8,0],
-[89694,0,0,0.8,0.3],
-[89710,0,0,0.8,0],
-[89749,0.1,16.7,0.8,0.6],
-[89788,0,0,0.8,0],
-[89809,0,16.7,0,0],
-[89814,0,0,0.8,0.1],
-[89816,0,0,0.8,1.4],
-[89822,0,0,0.8,0.2],
-[89852,0.1,0,1.5,0],
-[89885,0,0,0.8,0],
-[89904,0,0,0.8,0],
-[89938,0.3,16.7,0.8,0],
-[89962,0.2,0,0.8,0.1],
-[90123,0.2,0,0.8,0.4],
-[90127,0,0,0.8,0],
-[90262,0.1,0,0.8,0],
-[90280,0,0,0,0],
-[90292,0.1,0,0.8,0],
-[90385,0,0,0,0],
-[90387,0,0,0.8,0.1],
-[90437,0,0,0.8,0],
-[90456,1.2,0,1.5,0.3],
-[90505,0,0,0.8,1],
-[90566,0,0,0.8,0.1],
-[90735,0,0,0.8,0],
-[90784,0,0,0.8,0],
-[90988,0,0,1.5,0.1],
-[91006,0.5,0,3,2.4],
-[91075,1,0,0,0],
-[91098,0,0,0.8,6.3],
-[91113,0,0,1.5,0.1],
-[91119,0.2,0,0.8,0.2],
-[91149,0.1,0,1.5,0.1],
-[91230,0,0,0.8,0],
-[91257,0,0,0.8,0.1],
-[91296,0,0,0.8,0.6],
-[91353,0,0,0.8,3.1],
-[91403,0.5,0,1.5,0.1],
-[91457,0.1,0,3.8,0.5],
-[91527,0,0,0.8,0],
-[91642,0,0,0.8,0.1],
-[91652,0.4,0,2.3,1],
-[91681,0.1,0,2.3,0.1],
-[91785,1.6,0,6,7.6],
-[91827,0,0,0.8,0],
-[92256,0,0,0.8,0],
-[92332,0.1,0,0.8,0],
-[92462,0,0,0.8,0.2],
-[92479,0.1,0,0.8,0.1],
-[92548,0,0,0.8,0],
-[92743,0,0,0.8,0.3],
-[92761,0,0,0.8,0],
-[92845,0.1,0,0.8,0.2],
-[92954,0,0,0.8,0],
-[92958,0,0,0,0],
-[93028,0,0,0.8,0.5],
-[93052,0,0,0,0],
-[93064,0,0,1.5,0.9],
-[93069,0,0,0,0],
-[93195,0.3,0,3,0.1],
-[93292,0,0,0.8,0.1],
-[93293,0.2,0,0.8,0],
-[93302,3.7,0,3,1.3],
-[93315,0,0,0.8,0],
-[93425,0,0,0.8,0],
-[93427,0,0,0.8,0.1],
-[93465,0,0,0.8,1.1],
-[93617,0.1,16.7,12,2.8],
-[93656,0,0,0.8,0],
-[93805,0.2,0,0.8,0],
-[93950,0.3,0,3.8,1.3],
-[94078,0.2,0,0.8,0],
-[94416,0.1,0,1.5,0.1],
-[94444,0,0,0.8,0],
-[94469,0.5,16.7,3,0.5],
-[94523,0,0,1.5,0.2],
-[94613,0,0,0,0],
-[94625,0.7,0,9,0.6],
-[94661,0,0,0.8,0],
-[94814,0.2,0,0.8,0],
-[94825,0,0,0.8,0.3],
-[94860,0,0,0,0],
-[94945,0,0,0.8,0],
-[94956,0,0,0.8,0],
-[94974,0,0,0,0],
-[95032,0.5,0,0.8,0.4],
-[95113,0,0,0.8,0],
-[95193,0,0,0.8,0],
-[95231,0.1,0,0.8,0.1],
-[95459,1,0,0.8,0.6],
-[95592,0,0,0,0],
-[95862,0,0,0.8,0.1],
-[95905,0,0,0,0],
-[95914,0.1,0,0.8,0],
-[95998,0.3,0,1.5,0.1],
-[96046,0,0,0.8,0],
-[96079,0,0,0.8,0.1],
-[96114,0,0,0.8,0],
-[96225,0,0,0.8,0],
-[96317,0,0,0.8,0.1],
-[96345,0,0,0,0],
-[96488,0.2,0,0.8,0.1],
-[96536,0.1,16.7,0.8,0.1],
-[96599,0.1,0,4.5,0.2],
-[96657,0.2,0,0.8,0],
-[96662,0,0,6,0.8],
-[96675,0,0,0.8,0.2],
-[96681,0,0,3,1.5],
-[96693,0,0,2.3,0.1],
-[96780,0.5,33.3,0.8,0],
-[96837,0.3,0,0,0],
-[97039,0,0,0.8,0],
-[97141,0,0,0.8,0],
-[97163,0,0,0.8,0],
-[97202,0.2,0,0.8,0.1],
-[97216,0.1,0,0,0],
-[97265,0,0,3.8,10.6],
-[97286,0,0,0.8,0],
-[97398,0,0,1.5,0],
-[97408,0.1,16.7,0.8,0.1],
-[97409,0,0,0,0],
-[97637,0,0,0,0],
-[97642,0,0,0.8,0.1],
-[97935,0.4,0,0.8,0],
-[97995,0,0,0.8,0.1],
-[98009,0.1,0,0.8,0.1],
-[98038,0,0,0.8,0],
-[98288,0.9,0,0.8,0.1],
-[98360,0,0,0.8,0],
-[98407,0,0,0.8,0],
-[98431,0.2,0,0,0],
-[98443,0.1,0,0.8,0],
-[98563,0.5,0,0.8,0.4],
-[98573,0.5,0,0.8,0.2],
-[98576,0,0,0.8,0],
-[98600,0.1,0,0.8,0.1],
-[98657,0,0,1.5,0],
-[98915,0.3,0,5.3,0.2],
-[99047,0,0,0.8,0],
-[99138,0,0,0.8,0],
-[99159,0.1,0,0,0],
-[99375,0.3,16.7,0,0],
-[99562,0.1,16.7,0,0],
-[99657,0,0,0.8,0.2],
-[99733,0,0,4.5,2.3],
-[99779,0.1,0,0.8,0],
-[99826,0.1,0,1.5,0.6],
-[99858,0.1,0,0.8,0],
-[99922,0,0,0.8,0.1],
-[99952,0,0,0,0],
-[99999,0.1,0,0,0],
-[100004,0,0,0.8,0.1],
-[100049,0,0,0.8,0.1],
-[100105,0,0,0,0],
-[100180,0,0,0.8,0],
-[100634,0,0,0,0],
-[100653,0.2,0,3.8,0.4],
-[100687,0.1,0,0,0],
-[100719,0,0,0.8,0],
-[100744,1.9,0,1.5,2.8],
-[100902,0,0,0.8,0],
-[101058,0,0,0.8,0],
-[101125,0,0,0.8,0],
-[101137,0,0,0.8,0],
-[101292,0.1,0,0.8,0],
-[101333,0,0,0.8,0],
-[101422,0,0,0.8,0.2],
-[101627,0,0,2.3,0],
-[101666,0,0,0.8,0.2],
-[101797,0.1,16.7,0.8,0.1],
-[101806,0,0,0,0],
-[101863,0,0,0.8,0.4],
-[101927,0,0,0.8,0],
-[101941,0,0,0.8,0],
-[101986,0,0,0.8,0.2],
-[102033,0.1,0,0.8,0.3],
-[102036,0,0,0.8,0.1],
-[102112,0,0,0.8,0.1],
-[102121,0,0,0.8,0.1],
-[102142,0,0,0.8,0.1],
-[102146,0,0,0,0],
-[102183,0.1,0,0.8,0],
-[102220,0,0,0.8,0.2],
-[102325,0.1,16.7,0.8,0.2],
-[102398,0,0,0.8,0.1],
-[102460,0,0,1.5,2.2],
-[102683,0,0,0.8,0],
-[102712,0.1,0,0.8,0],
-[102752,0,0,0.8,0],
-[102846,0.2,0,3.8,0.1],
-[102880,0.5,0,0.8,0.1],
-[102907,0,0,0.8,0],
-[103101,0,0,0,0],
-[103173,0.1,0,0.8,0.3],
-[103217,0,0,0.8,0],
-[103265,0.2,0,0.8,0.1],
-[103323,0,0,0.8,0.1],
-[103397,0,0,0.8,0.1],
-[103719,0,0,0.8,0.2],
-[103842,0,0,0.8,0],
-[103922,0,0,0.8,0],
-[104022,0.3,0,2.3,0.1],
-[104087,0,0,0.8,13.7],
-[104124,0,0,0.8,0.4],
-[104147,0.2,0,0.8,0.1],
-[104186,0,0,0,0],
-[104238,0,0,0,0],
-[104242,0,0,0.8,0.1],
-[104265,0,0,0.8,0],
-[104272,0,0,0.8,0],
-[104286,0.1,0,0.8,0.6],
-[104544,0.1,0,0.8,0.1],
-[104572,0,0,0.8,0],
-[104627,0,0,0.8,0],
-[104764,0,0,0.8,0],
-[104770,0.1,0,1.5,0.3],
-[104791,0.2,0,1.5,0.1],
-[104808,0,0,0.8,0],
-[104962,0.6,16.7,0.8,0.6],
-[105085,0,0,0,0],
-[105175,0,0,1.5,0.1],
-[105182,0.1,16.7,1.5,0],
-[105291,0,0,0,0],
-[105581,0,0,0.8,0],
-[105649,0,0,0,0],
-[105653,0,0,0.8,0],
-[105894,0.1,0,0.8,0.1],
-[106002,0,0,0.8,0],
-[106018,0.1,0,0.8,0],
-[106100,0,0,1.5,0],
-[106128,0.1,0,0.8,0.8],
-[106167,0,0,3,0.6],
-[106297,1.3,0,12.8,4.5],
-[106318,0.2,0,0.8,0],
-[106356,0,0,0.8,0.1],
-[106892,0,0,0.8,0],
-[106963,0.5,0,2.3,0.4],
-[107085,0,0,0.8,0],
-[107348,0,0,0,0],
-[107711,0.1,0,0.8,0.3],
-[107879,0,0,0.8,0],
-[107883,0,0,0.8,0.2],
-[107885,0,0,0,0],
-[107886,0.3,16.7,1.5,0],
-[108287,0,0,1.5,0.3],
-[108472,0,0,0.8,0],
-[109016,0,0,0.8,0],
-[109473,0.5,0,0.8,0.1],
-[109532,0,0,0.8,0.1],
-[109952,0,0,0.8,0.2],
-[110025,0.1,0,0,0],
-[110110,0,0,0.8,0],
-[110625,0,0,0.8,0.1],
-[110634,0,0,0,0],
-[110769,0.1,0,1.5,0.1],
-[110785,0.2,0,0.8,0.2],
-[110934,0,0,0.8,0],
-[110943,0,0,0,0],
-[111060,0.1,0,0.8,0],
-[111071,0,0,0.8,0.1],
-[111146,0,0,0,0],
-[111173,0,0,0.8,0],
-[111212,0,0,0.8,0.5],
-[111235,0.2,0,0.8,0],
-[111306,0,0,0.8,0.1],
-[111467,0,0,0.8,0],
-[111688,0,0,0.8,0],
-[111744,0,0,0,0],
-[111858,0.2,0,0.8,0.3],
-[111905,0,0,0.8,0.1],
-[111963,0,0,0.8,0],
-[111973,0,0,1.5,0.1],
-[111982,0,0,0,0],
-[112050,0,0,0.8,0],
-[112478,0,0,0.8,0],
-[112511,0,0,0.8,0.1],
-[112561,0.1,0,0.8,0.1],
-[112695,0,0,1.5,0.1],
-[112728,0,0,0.8,0],
-[112758,0,0,1.5,0],
-[112766,0,0,0.8,0],
-[112821,0.9,0,4.5,0.9],
-[112883,0,0,1.5,0],
-[113084,0.5,0,3.8,0.5],
-[113440,0,0,0.8,0.3],
-[113473,0.2,0,0.8,0.1],
-[113686,0.1,16.7,0.8,0],
-[113737,0,0,0,0],
-[113770,0,0,0.8,0],
-[113853,0,0,0.8,0.2],
-[114117,2,0,0,0],
-[114118,1.3,0,0.8,1.4],
-[114158,0,0,0.8,6.2],
-[114205,0,0,0,0],
-[114297,0.1,0,0.8,0],
-[114625,0,0,0.8,2.4],
-[114730,0,0,0.8,0],
-[114872,0.1,0,0.8,0.1],
-[114932,0,0,0.8,0.1],
-[115013,0,0,0.8,0.3],
-[115080,0.1,0,0.8,0.3],
-[115224,0,0,0.8,0],
-[115287,0,0,0,0],
-[115289,0,0,0.8,0],
-[115380,0,0,0,0],
-[115501,0,0,0.8,0.1],
-[115599,0,0,0.8,0],
-[116045,0,0,0,0],
-[116185,0.9,0,2.3,0.5],
-[116192,0.1,16.7,0.8,0],
-[116244,0,0,0.8,0],
-[116311,0,0,0.8,0.1],
-[116540,0,0,0.8,0],
-[116853,0,0,0.8,0],
-[116912,0.5,0,1.5,0.1],
-[116925,0,0,0.8,0],
-[116987,0,0,0.8,0.1],
-[117114,0,0,0.8,0],
-[117419,0,0,0.8,0],
-[117687,0,0,0.8,0],
-[117792,0,16.7,0,0],
-[117973,0,0,8.3,0.9],
-[118127,0,0,0.8,0],
-[118134,0,0,0.8,0],
-[118258,10.1,16.7,3.8,6.4],
-[118346,0,0,0.8,0],
-[118461,0.9,0,0.8,0],
-[119425,0,0,0.8,0],
-[119500,0,0,0.8,0],
-[119745,0.1,0,0.8,0],
-[120346,0,0,1.5,0],
-[120559,0.1,0,1.5,0],
-[120672,0,0,0,0],
-[120763,0,0,0.8,0],
-[120932,0,0,0.8,0.1],
-[120961,0.1,0,0.8,0.1],
-[120990,0.1,0,0.8,0],
-[121024,0,0,0.8,0.1],
-[121186,0,0,0.8,0.3],
-[121404,0.1,0,0.8,0.6],
-[121880,0,0,0,0],
-[122353,0,0,0.8,0.1],
-[122371,0,0,0.8,0],
-[122397,0,0,0.8,0],
-[122457,0,0,0.8,0.2],
-[122891,0,0,0.8,0],
-[123131,0,0,1.5,0.5],
-[123169,0,0,0.8,0.1],
-[123310,0,0,0.8,0.1],
-[123486,0,0,0.8,0.3],
-[123820,1,0,0.8,9],
-[123902,0,0,0,0],
-[123914,0,0,0.8,0],
-[123940,0,0,0.8,0.2],
-[124030,0,0,0,0],
-[124477,0,0,0.8,0],
-[124787,0,0,0.8,0.1],
-[124972,0,0,0.8,0.1],
-[124988,0,0,0.8,0.1],
-[126334,0,0,0.8,0.1],
-[126584,0.3,16.7,2.3,0.1],
-[126979,0,0,0.8,0],
-[127022,0,0,0.8,1.1],
-[127096,0,0,0.8,0],
-[127636,0.1,16.7,0.8,0],
-[127920,0,0,0.8,0.1],
-[127990,0.1,0,0.8,0],
-[128074,0,0,0.8,0],
-[128427,0,0,0,0],
-[128436,0,0,0,0],
-[128474,0,0,0,0],
-[128527,0,16.7,0.8,0],
-[128553,0,0,0,0],
-[128567,0,0,0,0],
-[128607,0,0,0,0],
-[128621,0,0,0,0],
-];
-/* ============================================================================== */
-
-const W = {nd:15, ftd:25, ac:35, spr:25};
-const KEYS = ["nd","ftd","ac","spr"];
-
-function build(arr){
-  const list = arr.filter(Boolean).map(r => {
-    const p = {ib:String(r[0])};
-    KEYS.forEach((k,i) => p[k] = Math.max(0, +r[i+1] || 0) * W[k] / 100);
-    p.score = KEYS.reduce((s,k) => s + p[k], 0);
-    return p;
-  }).sort((a,b) => b.score - a.score || a.ib.localeCompare(b.ib));
-  let rank = 0, last = null;
-  list.forEach((p,i) => { if (last === null || Math.abs(p.score - last) > 1e-9) { rank = i + 1; last = p.score; } p.rank = rank; });
-  return list;
+const flagSvg=(name,cls)=>{const k=String(name||'').trim().toLowerCase();return FLAG_SVG[k]?'<svg'+(cls?' class="'+cls+'"':'')+' viewBox="0 0 60 40" preserveAspectRatio="none" role="img" aria-label="'+esc(name)+' flag">'+FLAG_SVG[k]+'</svg>':''};
+const cflag=c=>flagSvg(c,'fl');
+function build(){
+  const rows=(D.affiliates||[]).map(a=>{
+    const ratio={},pts={}; let s=0;
+    KPIS.forEach(k=>{
+      let p=Number(a[k.key])||0; if(p<0)p=0; if(p>100)p=100;
+      ratio[k.key]=p; pts[k.key]=p*k.weight; s+=pts[k.key];
+    });
+    return {a,ratio,pts,score:s};
+  });
+  const c=(x,y)=>Math.abs(x-y)<1e-9?0:y-x;
+  // closest to 100 first. Ties: more FTDs, then higher net deposit, then active, SpreadPay, ID
+  rows.sort((x,y)=>c(x.score,y.score)||c(x.ratio.ftd,y.ratio.ftd)||c(x.ratio.net,y.ratio.net)||c(x.ratio.active,y.ratio.active)||c(x.ratio.spread,y.ratio.spread)||String(x.a.id).localeCompare(String(y.a.id)));
+  rows.forEach((r,i)=>r.rank=i+1);
+  return rows;
 }
-const today = build(DATA);
-const prevRank = new Map(build(PREVIOUS).map(p => [p.ib, p.rank]));
-const fmt = n => n.toFixed(1);
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ALL=build();
+const phase=()=>{const n=new Date();return n<START?'pre':n<END?'live':'ended'};
+const showTable=()=>ALL.length>0&&(D.demo||new Date()>=START);
 
-function move(p){
-  if (!prevRank.size) return {t:"", c:""};
-  const was = prevRank.get(p.ib);
-  if (was === undefined) return {t:"New", c:"up"};
-  const d = was - p.rank;
-  return d > 0 ? {t:"▲ " + d, c:"up"} : d < 0 ? {t:"▼ " + (-d), c:"dn"} : {t:"=", c:""};
+/* =====================================================
+   STATIC BLOCKS
+   ===================================================== */
+function renderTop(){
+  $('#flags').innerHTML=['Zimbabwe','South Africa','Botswana','Zambia','Rwanda','Ghana','Namibia','Kenya','Uganda','Tanzania'].map(n=>'<span class="flag" title="'+n+'">'+flagSvg(n,'')+'</span>').join('');
+  const w=KPIS.slice().sort((a,b)=>b.weight-a.weight).map(k=>(k.key==='net'?'Net deposit':k.key==='ftd'?'FTD':k.key==='active'?'Active':'SpreadPay')+' '+W(k)).join(' · ');
+  $('#banner').textContent=(D.demo?(D.previewLabel||'PREVIEW · sample data, not real results'):'Official standings')+' · '+iso(START)+' → '+iso(END)+' · Weights: '+w+' · First standings published '+dShort(FIRST);
+  $('#hint').innerHTML=D.updateDate?'Last updated: '+esc(D.updateDate)+'. Tap any row to see how that score was calculated. The dashed line marks the cut after the top '+TOPN+'.':'';
+  if(!showTable())$('#hint').innerHTML='';
+
+  const ex=KPIS.find(k=>k.key==='ftd');
+  $('#how').innerHTML='<h3>How your score is calculated</h3><p class="sub">Four KPIs, each weighted. Maximum score is 100.</p>'+
+    '<div class="kgrid">'+KPIS.map(k=>'<div class="kt" style="--kc:'+k.color+'"><div class="w">'+W(k)+'%</div><b>'+k.label+'</b><span class="d">'+k.desc+'</span></div>').join('')+'</div>'+
+    '<div class="sbar">'+KPIS.map(k=>'<i style="width:'+W(k)+'%;background:'+k.color+'"></i>').join('')+'</div>'+
+    '<details class="fx"><summary>KPI points: how each KPI becomes points</summary>'+
+    '<div class="code">KPI points = <span class="hl">(your result ÷ best result among all affiliates)</span> × KPI weight<br>Score = Net deposit pts + FTD pts + Active client pts + SpreadPay pts<br><br>Example: 30 FTDs when the leader has 40 FTDs → 30 ÷ 40 × '+W(ex)+' = <span class="hl">'+(30/40*W(ex)).toFixed(2)+' pts</span> for the FTD KPI.</div></details>';
+
+  const win=dShort(START)+' '+hm(START)+' to '+dShort(END)+' '+hm(END);
+  $('#mBody').innerHTML='<ol class="cl">'+[
+    '<b>Who can take part.</b> The competition is open to every Weltrade affiliate.',
+    '<b>Scoring window.</b> Only activity from '+win+' (CAT) counts.',
+    '<b>Client attribution.</b> An affiliate\u2019s totals are the sum of the clients they referred. Each client counts once.',
+    '<b>Relative scoring.</b> The leader in each KPI earns its full weight. Everyone else earns a share in proportion to the leader. A negative net deposit scores 0 points.',
+    '<b>Selection.</b> At close, the <b>top '+TOPN+' scores closest to 100</b> are selected. Ties go to more FTDs, then higher net deposit.',
+    '<b>Daily updates.</b> Standings refresh once a day. Final results are confirmed after data validation.'
+  ].map(t=>'<li>'+t+'</li>').join('')+'</ol>';
 }
 
-function rowHTML(p, isCut){
-  const m = move(p);
-  const segs = KEYS.map(k => `<i style="--c:var(--${k});width:${p[k]}%"></i>`).join("");
-  const bd = `<span>ND ${fmt(p.nd)}</span><span>FTD ${fmt(p.ftd)}</span><span>Active ${fmt(p.ac)}</span><span>Spread ${fmt(p.spr)}</span>`;
-  return `<li class="row${p.rank <= CONFIG.winners ? " top" : ""}${isCut ? " cut" : ""}">
-    <span class="rk">${p.rank}</span>
-    <span class="mv ${m.c}">${m.t}</span>
-    <span class="ibc">IB ${esc(p.ib)}</span>
-    <div class="barw"><div class="bar" role="img" aria-label="${fmt(p.score)} points out of 100">${segs}</div><div class="bd">${bd}</div></div>
-    <span class="score">${fmt(p.score)}</span>
-  </li>`;
-}
-
-let showAll = false;
-const board = document.getElementById("board"), more = document.getElementById("more"), q = document.getElementById("q");
-function render(){
-  const term = q.value.trim();
-  let rows = term ? today.filter(p => p.ib.includes(term)) : today;
-  const limited = !term && !showAll && rows.length > CONFIG.showFirst;
-  if (limited) rows = rows.slice(0, CONFIG.showFirst);
-  const cutRank = Math.max(...today.filter(p => p.rank <= CONFIG.winners).map(p => p.rank), 0);
-  board.innerHTML = rows.length
-    ? rows.map((p,i) => rowHTML(p, !term && p.rank === cutRank && (rows[i+1] || {}).rank !== cutRank)).join("")
-    : `<li class="empty">No partner with IB code “${esc(term)}” in this challenge. Check the number and try again.</li>`;
-  more.hidden = term !== "" || today.length <= CONFIG.showFirst;
-  more.textContent = showAll ? `Show top ${CONFIG.showFirst} only` : `Show all ${today.length.toLocaleString("en")} partners`;
-}
-q.addEventListener("input", render);
-more.addEventListener("click", () => { showAll = !showAll; render(); });
-
-document.getElementById("podium").innerHTML = today.slice(0, 3).map((p,i) => `
-  <div class="pod p${i+1}"><div class="pos">${p.rank}</div>
-  <div class="ib">IB ${esc(p.ib)}</div><div class="sc">${fmt(p.score)} <small>/ 100</small></div></div>`).join("");
-document.getElementById("updated").textContent = `Standings as of ${CONFIG.updateDate}. Updated daily.`;
-document.getElementById("foot").textContent = `${today.length.toLocaleString("en")} partners ranked · Data as of ${CONFIG.updateDate} · Weltrade Africa`;
-
-const clock = document.getElementById("clock");
+/* =====================================================
+   COUNTDOWN
+   ===================================================== */
 function tick(){
-  const now = Date.now(), s = Date.parse(CONFIG.start), e = CONFIG.end ? Date.parse(CONFIG.end) : null;
-  const units = ms => { const t = Math.max(0, Math.floor(ms/1000));
-    return [[Math.floor(t/86400),"days"],[Math.floor(t%86400/3600),"hours"],[Math.floor(t%3600/60),"min"],[t%60,"sec"]]
-      .map(([v,l]) => `<div class="unit"><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join(""); };
-  if (now < s) clock.innerHTML = `<p>Challenge starts in</p><div class="units">${units(s-now)}</div>`;
-  else if (e && now < e) clock.innerHTML = `<p class="live"><i></i>Live now</p><div class="units">${units(e-now)}</div><p>until the challenge closes</p>`;
-  else if (e) clock.innerHTML = `<p class="live">Challenge closed</p><p>Final standings below</p>`;
-  else clock.innerHTML = `<p class="live"><i></i>Live now</p><div class="units"><div class="unit"><b>${Math.floor((now-s)/86400000)+1}</b><span>day</span></div></div><p>since 15 November</p>`;
+  const el=$('#cd'), ph=phase(), n=new Date();
+  const target=ph==='pre'?START:END;
+  let diff=Math.max(0,target-n);
+  const s=Math.floor(diff/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60, p=v=>String(v).padStart(2,'0');
+  const win='Scoring window: '+dShort(START)+' '+hm(START)+' to '+dShort(END)+' '+hm(END)+', Central Africa Time (CAT, UTC+2).';
+  let lab,title,sub,pct;
+  if(ph==='pre'){lab='Launch countdown';title='Competition opens '+dLong(START);sub=win;pct=0}
+  else if(ph==='live'){lab='Competition live';title='Competition closes '+dLong(END);sub=win;pct=Math.min(100,(n-START)/(END-START)*100)}
+  else{lab='Competition closed';title='Final results are being confirmed';sub=win;pct=100}
+  el.className='cdcard'+(ph==='live'?' live':'');
+  el.innerHTML='<div class="cdrow"><div class="cdl"><div class="lab">'+lab+'</div><h2>'+title+'</h2><p>'+sub+'</p></div>'+
+    '<div class="boxes">'+[[d,'DAYS'],[p(h),'HOURS'],[p(m),'MIN'],[p(x),'SEC']].map((b,i)=>'<div class="box'+(i===3?' s':'')+'"><div class="n">'+b[0]+'</div><div class="u">'+b[1]+'</div></div>').join('')+'</div></div>'+
+    '<div class="track"><i style="width:'+pct+'%"></i></div>';
 }
-tick(); setInterval(tick, 1000);
-render();
+setInterval(tick,1000); tick();
+
+/* =====================================================
+   STANDINGS
+   ===================================================== */
+const money=v=>(v<0?'-':'')+'$'+Math.abs(Math.round(v)).toLocaleString('en-US');
+const whole=v=>Math.round(v).toLocaleString('en-US');
+function movement(r){
+  const p=r.a.prev;
+  if(p==null)return '';
+  if(p>r.rank)return ' · <span class="up">▲ '+(p-r.rank)+'</span>';
+  if(p<r.rank)return ' · <span class="dn">▼ '+(r.rank-p)+'</span>';
+  return ' · —';
+}
+function cell(r,k){
+  const ratio=r.ratio[k.key], raw=r.a.raw&&r.a.raw[k.key];
+  const prim=(RAW&&raw!=null)?(k.unit==='usd'?money(raw):whole(raw)):ratio.toFixed(1)+'%';
+  const sec=(RAW&&raw!=null)?'<div class="sm">'+ratio.toFixed(1)+'% of leader</div>':'';
+  return '<td data-l="'+k.label+'" style="--kc:'+k.color+'"><div class="cv"><div class="pv">'+prim+'</div>'+sec+'<div class="mini"><i style="width:'+ratio+'%"></i></div></div></td>';
+}
+function breakdown(r){
+  return '<tr class="detail"><td colspan="7"><div class="bd">'+KPIS.map(k=>
+    '<div class="bk" style="--kc:'+k.color+'"><div class="n">'+k.label+' · weight '+W(k)+'</div><div class="p">'+r.ratio[k.key].toFixed(1)+'%</div><div class="bar"><i style="width:'+r.ratio[k.key]+'%"></i></div>'+
+    '<div class="calc">'+r.ratio[k.key].toFixed(1)+'% × '+W(k)+' = <b>'+r.pts[k.key].toFixed(2)+' pts</b></div></div>').join('')+
+    '<div class="bt"><div class="n">Total score</div><div class="p">'+r.score.toFixed(2)+'<small> / 100</small></div><div class="calc">'+KPIS.map(k=>r.pts[k.key].toFixed(2)).join(' + ')+' = '+r.score.toFixed(2)+'</div></div></div></td></tr>';
+}
+function renderTable(){
+  const head='<thead><tr><th>Rank</th><th>Affiliate</th>'+KPIS.map(k=>'<th style="--kc:'+k.color+'"><i></i>'+k.label+' · '+(RAW?(k.unit==='usd'?'USD':'count'):W(k)+'%')+'</th>').join('')+'<th>Score / 100</th></tr></thead>';
+  let body;
+  if(!showTable()){
+    body='<tbody><tr><td colspan="7" class="empty-td" style="padding:0"><div class="empty"><h4>Standings open soon</h4><p>The competition starts on '+dLong(START)+'. The first standings will be published on '+dDay(FIRST)+', and every day after that.</p></div></td></tr></tbody>';
+    $('#tbl').innerHTML='<table class="stack">'+head+body+'</table>';
+    return;
+  }
+  const q=state.q.trim().toLowerCase();
+  let list=ALL.filter(r=>!q||String(r.a.id).toLowerCase().includes(q));
+  if(state.sort!=='score')list=list.slice().sort((x,y)=>y.ratio[state.sort]-x.ratio[state.sort]||x.rank-y.rank);
+  body='<tbody>';
+  if(!list.length)body+='<tr><td colspan="7"><div class="empty"><h4>No affiliate found</h4><p>Check the ID and try again.</p></div></td></tr>';
+  list.forEach(r=>{
+    const sel=r.rank<=TOPN, cut=r.rank===TOPN&&!q&&state.sort==='score';
+    body+='<tr class="row '+(sel?'sel ':'')+(cut?'cut':'')+'" data-id="'+esc(r.a.id)+'">'+
+      '<td class="r" data-l="Rank">'+String(r.rank).padStart(2,'0')+'</td>'+
+      '<td data-l="Affiliate"><div class="cv"><div class="id">'+esc(r.a.id)+(sel?'<span class="tag">Top '+TOPN+'</span>':'')+'</div><div class="sm">'+cflag(r.a.country)+esc(r.a.country||'')+movement(r)+'</div></div></td>'+
+      KPIS.map(k=>cell(r,k)).join('')+
+      '<td data-l="Score / 100"><div class="cv"><div class="score">'+r.score.toFixed(2)+'<small>/ 100</small></div><div class="scorebar"><i style="width:'+r.score+'%"></i></div></div></td></tr>';
+    if(state.open[r.a.id])body+=breakdown(r);
+  });
+  body+='</tbody>';
+  $('#tbl').innerHTML='<table class="stack">'+head+body+'</table>';
+  document.querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>{const id=tr.dataset.id;state.open[id]=!state.open[id];renderTable()});
+}
+$('#q').oninput=e=>{state.q=e.target.value;renderTable()};
+$('#sort').onchange=e=>{state.sort=e.target.value;renderTable()};
+const modal=$('#modal'),condBtn=$('#condBtn');
+function openModal(){modal.classList.add('open');document.body.style.overflow='hidden';$('#mClose').focus()}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow='';condBtn.focus()}
+condBtn.onclick=openModal; $('#mClose').onclick=closeModal;
+modal.onclick=e=>{if(e.target===modal)closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
+renderTop(); renderTable();
 </script>
 </body>
 </html>
