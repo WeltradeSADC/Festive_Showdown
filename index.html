@@ -238,7 +238,7 @@ tr.detail td{background:#08170f;padding:18px 16px}
 </div>
 
 <!-- partners-data.js is produced by the admin page. It holds percentages only, never targets. -->
-<script src="partners-data.js"></script>
+<script>/* always load the latest standings, never a cached copy */document.write('<script src="partners-data.js?t='+Date.now()+'"><\/script>');</script>
 <script>
 /* =====================================================
    SETUP
@@ -397,7 +397,7 @@ function renderTable(){
     const sel=r.rank<=TOPN, cut=r.rank===TOPN&&!q&&state.sort==='score';
     body+='<tr class="row '+(sel?'sel ':'')+(cut?'cut':'')+'" data-id="'+esc(r.a.id)+'">'+
       '<td class="r" data-l="Rank">'+String(r.rank).padStart(2,'0')+'</td>'+
-      '<td data-l="Affiliate"><div class="cv"><div class="id">'+esc(r.a.id)+(sel?'<span class="tag">Top '+TOPN+'</span>':'')+'</div><div class="sm">'+cflag(r.a.country)+esc(r.a.country||'')+movement(r)+'</div></div></td>'+
+      '<td data-l="Affiliate"><div class="cv"><div class="id">'+esc(r.a.id)+(sel?'<span class="tag">Top '+r.rank+'</span>':'')+'</div><div class="sm">'+cflag(r.a.country)+esc(r.a.country||'')+movement(r)+'</div></div></td>'+
       KPIS.map(k=>cell(r,k)).join('')+
       '<td data-l="Score / 100"><div class="cv"><div class="score">'+r.score.toFixed(2)+'<small>/ 100</small></div><div class="scorebar"><i style="width:'+r.score+'%"></i></div></div></td></tr>';
     if(state.open[r.a.id])body+=breakdown(r);
